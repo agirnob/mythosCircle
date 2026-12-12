@@ -450,6 +450,24 @@ def _enqueue(
     campaign = session.get(models.Campaign, campaign_id)
     if campaign is None:
         raise UnknownCampaignError(campaign_id)
+    workspace = session.get(models.DemoWorkspace, campaign.owner_id)
+    if workspace is not None:
+        if workspace.expires_at <= time.now() or workspace.campaign_id != campaign_id:
+            raise InvalidJobInputError("The demo workspace has expired.")
+        if kind not in {"generate", "add_character"}:
+            raise InvalidJobInputError("Try sample generation in Ask the World in the demo.")
+        count = session.scalar(
+            select(func.count())
+            .select_from(models.Job)
+            .where(models.Job.campaign_id == campaign_id)
+        )
+        if count is not None and count >= 12:
+            raise InvalidJobInputError("This demo has reached its 12-request limit.")
+        if kind == "add_character" and isinstance(payload, dict):
+            characters = payload.get("characters")
+            if isinstance(characters, list) and len(characters) > 1:
+                raise InvalidJobInputError("Add one character at a time in the demo.")
+        max_llm_calls = max_media_calls = 0
     if kind == "build_in":
         _validate_build_in_payload(payload)
         if campaign.is_generic:

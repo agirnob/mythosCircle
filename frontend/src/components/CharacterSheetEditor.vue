@@ -585,7 +585,7 @@ defineExpose({ buildFigure, hasContent, mode, concept })
   background: var(--mc-input); color: var(--mc-text-secondary); padding: 8px 14px; cursor: pointer;
 }
 .mode-tabs button[aria-selected="true"], .section-tabs button[aria-selected="true"] {
-  color: var(--mc-text-primary); border-color: var(--mc-interactive); background: rgba(139,108,255,.12);
+  color: var(--mc-text-primary); border-color: var(--mc-interactive); background: rgb(var(--mc-accent-rgb) / .12);
 }
 .section-content h2 { font-size: 1.25rem; }
 .wide-field { display: grid; gap: 8px; margin-bottom: 20px; }

@@ -19,7 +19,7 @@ async function submit() {
   submitting.value = true
   try {
     await auth.login(email.value, password.value)
-    const next = typeof route.query.next === 'string' ? route.query.next : '/'
+    const next = typeof route.query.next === 'string' ? route.query.next : '/worlds'
     await router.push(next)
   } catch (err) {
     error.value = err instanceof ApiError ? err.message : 'Login failed.'
@@ -31,7 +31,8 @@ async function submit() {
 
 <template>
   <div class="card auth-card">
-    <h1>Log in</h1>
+    <RouterLink to="/">← Mythos Circle</RouterLink>
+    <h1>Sign in to your worlds</h1>
     <form @submit.prevent="submit">
       <label>
         Email
@@ -42,7 +43,7 @@ async function submit() {
         <input v-model="password" type="password" autocomplete="current-password" required />
       </label>
       <p v-if="error" class="error">{{ error }}</p>
-      <button type="submit" :disabled="submitting">Log in</button>
+      <button class="mc-btn" type="submit" :disabled="submitting">Log in</button>
     </form>
     <p class="muted">No account? <RouterLink :to="{ name: 'register' }">Register</RouterLink></p>
   </div>
@@ -64,8 +65,8 @@ label {
 input {
   padding: 0.5rem;
   border-radius: 6px;
-  border: 1px solid #2c3038;
-  background: #14161a;
+  border: 1px solid var(--mc-border);
+  background: var(--mc-input);
   color: inherit;
 }
 </style>

@@ -8,6 +8,8 @@ WORKDIR /srv/frontend
 COPY frontend/package.json frontend/package-lock.json frontend/.npmrc ./
 RUN npm ci --silent
 COPY frontend/ ./
+ARG VITE_PUBLIC_URL
+ENV VITE_PUBLIC_URL=$VITE_PUBLIC_URL
 RUN npm run build --silent
 
 FROM nginx:alpine

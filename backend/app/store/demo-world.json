@@ -1,0 +1,729 @@
+{
+  "entities": [
+    {
+      "id": "01J00000000000000000000001",
+      "kind": "faction",
+      "name": "The Royal Guard",
+      "description": "Keep the crown standing, even as trust in its ruler falls.",
+      "detail": "Sworn to protect King Aldren. The guard controls the palace gates and river checkpoints.",
+      "secret": "Captain Vey has evidence that guild wagons carried weapons beneath grain sacks."
+    },
+    {
+      "id": "01J00000000000000000000002",
+      "kind": "place",
+      "name": "Crownwatch Keep",
+      "description": "The royal seat above the river. The council meets here at dawn.",
+      "detail": "The Royal Guard operates here. The royal seat above the river. The council meets here at dawn.",
+      "secret": "A sealed stair connects the throne room to the old river road."
+    },
+    {
+      "id": "01J00000000000000000000003",
+      "kind": "place",
+      "name": "The Iron Gate",
+      "description": "Guard checkpoint on the eastern trade road.",
+      "detail": "The Royal Guard operates here. Guard checkpoint on the eastern trade road.",
+      "secret": "A confiscated shipment bears the Silver Compact seal."
+    },
+    {
+      "id": "01J00000000000000000000004",
+      "kind": "character",
+      "name": "Captain Mara Vey",
+      "description": "Commander of the Royal Guard",
+      "detail": "Protect the city without becoming the king’s instrument of repression.",
+      "secret": "Keeps a copy of the guild shipping ledger hidden at the Iron Gate."
+    },
+    {
+      "id": "01J00000000000000000000005",
+      "kind": "character",
+      "name": "King Aldren",
+      "description": "A ruler facing an empty treasury",
+      "detail": "Keep the crown intact until the spring harvest.",
+      "secret": "Promised the Silver Compact exclusive river rights to finance the guard."
+    },
+    {
+      "id": "01J00000000000000000000006",
+      "kind": "character",
+      "name": "Ser Joren Ash",
+      "description": "Keeper of the palace gates",
+      "detail": "Find the courier who disappeared during the flood.",
+      "secret": "Let a Lantern courier leave the keep without recording her name."
+    },
+    {
+      "id": "01J00000000000000000000007",
+      "kind": "character",
+      "name": "Ilya Reed",
+      "description": "Young checkpoint officer",
+      "detail": "Earn Mara’s trust by exposing the illicit cargo.",
+      "secret": "Her brother works for the merchant guild."
+    },
+    {
+      "id": "01J00000000000000000000008",
+      "kind": "faction",
+      "name": "The Silver Compact",
+      "description": "The merchant guild that keeps the river trade moving.",
+      "detail": "Controls grain contracts, barges and city credit. Publicly loyal to the crown; privately funds the Lantern Assembly.",
+      "secret": "Guildmaster Sella wants a council charter replacing the crown’s trade monopoly."
+    },
+    {
+      "id": "01J00000000000000000000009",
+      "kind": "place",
+      "name": "The Counting House",
+      "description": "A marble ledger hall beside the docks.",
+      "detail": "The Silver Compact operates here. A marble ledger hall beside the docks.",
+      "secret": "A false wall conceals payments to the Lantern Assembly."
+    },
+    {
+      "id": "01J00000000000000000000010",
+      "kind": "place",
+      "name": "Silver Quay",
+      "description": "Grain barges crowd this merchant harbour.",
+      "detail": "The Silver Compact operates here. Grain barges crowd this merchant harbour.",
+      "secret": "Weapons arrived here under grain manifests."
+    },
+    {
+      "id": "01J00000000000000000000011",
+      "kind": "character",
+      "name": "Sella Voss",
+      "description": "Guildmaster and creditor to the crown",
+      "detail": "Win an elected trade council without stopping the river trade.",
+      "secret": "Funds the Lantern Assembly through a charitable grain account."
+    },
+    {
+      "id": "01J00000000000000000000012",
+      "kind": "character",
+      "name": "Orrin Vale",
+      "description": "Guild quartermaster",
+      "detail": "Keep the trade routes open through winter.",
+      "secret": "Authorized the weapons shipment; Sella knows about the money, not the cargo."
+    },
+    {
+      "id": "01J00000000000000000000013",
+      "kind": "character",
+      "name": "Tamsin Reed",
+      "description": "Barge pilot and Ilya’s brother",
+      "detail": "Pay off a family debt and leave the guild.",
+      "secret": "Saw Orrin transfer crates to a Lantern boat."
+    },
+    {
+      "id": "01J00000000000000000000014",
+      "kind": "character",
+      "name": "Nera Flint",
+      "description": "Auditor of impossible accounts",
+      "detail": "Find out where the charity fund really goes.",
+      "secret": "Has copied three suspicious payments for Mara Vey."
+    },
+    {
+      "id": "01J00000000000000000000015",
+      "kind": "faction",
+      "name": "The Lantern Assembly",
+      "description": "A clandestine movement seeking a representative city council.",
+      "detail": "Organizes dock workers and distributes food. Its members disagree over whether rebellion must become violent.",
+      "secret": "A quiet alliance with the Silver Compact funds its relief kitchens."
+    },
+    {
+      "id": "01J00000000000000000000016",
+      "kind": "place",
+      "name": "The Lantern Cellar",
+      "description": "An old brewery now used for secret meetings.",
+      "detail": "The Lantern Assembly operates here. An old brewery now used for secret meetings.",
+      "secret": "A cabinet holds a draft council charter signed by Sella and Fen."
+    },
+    {
+      "id": "01J00000000000000000000017",
+      "kind": "place",
+      "name": "Ashmarket",
+      "description": "A public square of food stalls and crowded tenements.",
+      "detail": "The Lantern Assembly operates here. A public square of food stalls and crowded tenements.",
+      "secret": "Relief kitchens pass messages inside bread deliveries."
+    },
+    {
+      "id": "01J00000000000000000000018",
+      "kind": "character",
+      "name": "Fen Darrow",
+      "description": "Speaker for the Lantern Assembly",
+      "detail": "Force a charter vote without a civil war.",
+      "secret": "Signed a private alliance with Sella Voss."
+    },
+    {
+      "id": "01J00000000000000000000019",
+      "kind": "character",
+      "name": "Rook Halden",
+      "description": "A restless organizer",
+      "detail": "Arm the dock workers before the next guard raid.",
+      "secret": "Received Orrin’s weapons without telling Fen."
+    },
+    {
+      "id": "01J00000000000000000000020",
+      "kind": "character",
+      "name": "Ada Wren",
+      "description": "Courier with a perfect memory",
+      "detail": "Keep the Assembly’s routes safe.",
+      "secret": "Knows Joren allowed her to escape the keep."
+    },
+    {
+      "id": "01J00000000000000000000021",
+      "kind": "character",
+      "name": "Brother Pell",
+      "description": "Keeper of the relief kitchens",
+      "detail": "Feed families on both sides of the conflict.",
+      "secret": "Would expose Rook’s weapons to prevent a massacre."
+    },
+    {
+      "id": "01J00000000000000000000022",
+      "kind": "faction",
+      "name": "The River Wardens",
+      "description": "Independent ferrymasters who protect the valley’s waterways.",
+      "detail": "Maintain ferries and flood markers. They refuse both royal toll collectors and guild monopolies.",
+      "secret": "Will support the Lantern charter only if river access remains common."
+    },
+    {
+      "id": "01J00000000000000000000023",
+      "kind": "place",
+      "name": "Reedwater Crossing",
+      "description": "The last free ferry upstream of the city.",
+      "detail": "The River Wardens operates here. The last free ferry upstream of the city.",
+      "secret": "Warden scouts track guild barges from the abandoned mill."
+    },
+    {
+      "id": "01J00000000000000000000024",
+      "kind": "place",
+      "name": "The Broken Weir",
+      "description": "A damaged flood barrier outside the walls.",
+      "detail": "The River Wardens operates here. A damaged flood barrier outside the walls.",
+      "secret": "Its deliberate sabotage has not been proven."
+    },
+    {
+      "id": "01J00000000000000000000025",
+      "kind": "character",
+      "name": "Edda Marsh",
+      "description": "First ferrymaster",
+      "detail": "Keep the river free for villages and traders alike.",
+      "secret": "Met Fen to negotiate a public-access clause."
+    },
+    {
+      "id": "01J00000000000000000000026",
+      "kind": "character",
+      "name": "Bram Low",
+      "description": "Keeper of the flood markers",
+      "detail": "Repair the weir before spring rain.",
+      "secret": "Found fresh tool marks below the waterline."
+    },
+    {
+      "id": "01J00000000000000000000027",
+      "kind": "character",
+      "name": "Cora Silt",
+      "description": "Warden scout",
+      "detail": "Identify the midnight cargo boats.",
+      "secret": "Recognized Tamsin aboard a weapon-laden barge."
+    },
+    {
+      "id": "01J00000000000000000000028",
+      "kind": "character",
+      "name": "Dain Holt",
+      "description": "Mediator between riverside villages",
+      "detail": "Prevent the city from taking the villages’ grain.",
+      "secret": "Carries a petition signed by twelve ferrymasters."
+    },
+    {
+      "id": "01J00000000000000000000029",
+      "kind": "faction",
+      "name": "The Archive of Embers",
+      "description": "Historians preserving the treaties the powerful prefer to forget.",
+      "detail": "Maintains flood records, civic charters and royal succession documents. Offers evidence, not political endorsements.",
+      "secret": "The founding charter already permits a council under an insolvent crown."
+    },
+    {
+      "id": "01J00000000000000000000030",
+      "kind": "place",
+      "name": "Ember Archive",
+      "description": "A fireproof library beneath a former temple.",
+      "detail": "The Archive of Embers operates here. A fireproof library beneath a former temple.",
+      "secret": "The founding charter sits in a locked treaty cabinet."
+    },
+    {
+      "id": "01J00000000000000000000031",
+      "kind": "place",
+      "name": "Saint Orra’s Steps",
+      "description": "A public stair where scribes read city notices.",
+      "detail": "The Archive of Embers operates here. A public stair where scribes read city notices.",
+      "secret": "A coded mark identifies safe correspondence for the Archive."
+    },
+    {
+      "id": "01J00000000000000000000032",
+      "kind": "character",
+      "name": "Archivist Ysra",
+      "description": "Keeper of the founding charter",
+      "detail": "Make the charter public before blood is spilled.",
+      "secret": "Has verified the crown’s insolvency clause."
+    },
+    {
+      "id": "01J00000000000000000000033",
+      "kind": "character",
+      "name": "Lucan Mere",
+      "description": "Scholar of royal succession",
+      "detail": "Find a lawful route through the crisis.",
+      "secret": "There is no verified successor named in the current records."
+    },
+    {
+      "id": "01J00000000000000000000034",
+      "kind": "character",
+      "name": "Pip Alder",
+      "description": "Apprentice scribe",
+      "detail": "Prove the copied grain ledgers are authentic.",
+      "secret": "Recognized Nera’s handwriting on an anonymous ledger."
+    },
+    {
+      "id": "01J00000000000000000000035",
+      "kind": "character",
+      "name": "Orsa Bell",
+      "description": "Conservator of flood records",
+      "detail": "Discover whether the weir failure was deliberate.",
+      "secret": "Old reports describe the same tool marks; they do not name a culprit."
+    },
+    {
+      "id": "01J00000000000000000000036",
+      "kind": "faction",
+      "name": "The Briar Court",
+      "description": "Landed families whose orchards supply the city.",
+      "detail": "Controls the upland estates. Fears both guild monopoly and the Assembly’s demands for land reform.",
+      "secret": "Lady Thorne hopes a succession crisis will restore the families’ tax privileges."
+    },
+    {
+      "id": "01J00000000000000000000037",
+      "kind": "place",
+      "name": "Briar Hall",
+      "description": "A fortified manor among winter orchards.",
+      "detail": "The Briar Court operates here. A fortified manor among winter orchards.",
+      "secret": "Private council notes discuss exploiting a royal succession crisis."
+    },
+    {
+      "id": "01J00000000000000000000038",
+      "kind": "place",
+      "name": "The Old Orchard Road",
+      "description": "An upland route beyond the guard checkpoints.",
+      "detail": "The Briar Court operates here. An upland route beyond the guard checkpoints.",
+      "secret": "Briar riders quietly escort grain past the royal tolls."
+    },
+    {
+      "id": "01J00000000000000000000039",
+      "kind": "character",
+      "name": "Lady Elian Thorne",
+      "description": "Voice of the Briar Court",
+      "detail": "Recover the families’ lost tax privileges.",
+      "secret": "Would benefit politically from a succession crisis, but no murder plot is established."
+    },
+    {
+      "id": "01J00000000000000000000040",
+      "kind": "character",
+      "name": "Havel Thorn",
+      "description": "Steward of the winter stores",
+      "detail": "Keep estate workers fed while prices rise.",
+      "secret": "Sends unrecorded grain to Pell’s kitchens."
+    },
+    {
+      "id": "01J00000000000000000000041",
+      "kind": "character",
+      "name": "Mina Fenn",
+      "description": "Orchard envoy",
+      "detail": "Negotiate an end to the river tolls.",
+      "secret": "Has a draft trade agreement with Edda Marsh."
+    },
+    {
+      "id": "01J00000000000000000000042",
+      "kind": "character",
+      "name": "Ser Odo Grey",
+      "description": "Captain of the upland riders",
+      "detail": "Protect villages from reprisals.",
+      "secret": "Refused Lady Thorne’s request to watch the king’s carriage."
+    }
+  ],
+  "edges": [
+    {
+      "source": "01J00000000000000000000001",
+      "target": "01J00000000000000000000002",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000001",
+      "target": "01J00000000000000000000003",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000004",
+      "target": "01J00000000000000000000001",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000004",
+      "target": "01J00000000000000000000002",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000005",
+      "target": "01J00000000000000000000001",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000005",
+      "target": "01J00000000000000000000003",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000006",
+      "target": "01J00000000000000000000001",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000006",
+      "target": "01J00000000000000000000002",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000007",
+      "target": "01J00000000000000000000001",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000007",
+      "target": "01J00000000000000000000003",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000008",
+      "target": "01J00000000000000000000009",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000008",
+      "target": "01J00000000000000000000010",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000011",
+      "target": "01J00000000000000000000008",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000011",
+      "target": "01J00000000000000000000009",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000012",
+      "target": "01J00000000000000000000008",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000012",
+      "target": "01J00000000000000000000010",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000013",
+      "target": "01J00000000000000000000008",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000013",
+      "target": "01J00000000000000000000009",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000014",
+      "target": "01J00000000000000000000008",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000014",
+      "target": "01J00000000000000000000010",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000015",
+      "target": "01J00000000000000000000016",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000015",
+      "target": "01J00000000000000000000017",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000018",
+      "target": "01J00000000000000000000015",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000018",
+      "target": "01J00000000000000000000016",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000019",
+      "target": "01J00000000000000000000015",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000019",
+      "target": "01J00000000000000000000017",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000020",
+      "target": "01J00000000000000000000015",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000020",
+      "target": "01J00000000000000000000016",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000021",
+      "target": "01J00000000000000000000015",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000021",
+      "target": "01J00000000000000000000017",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000022",
+      "target": "01J00000000000000000000023",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000022",
+      "target": "01J00000000000000000000024",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000025",
+      "target": "01J00000000000000000000022",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000025",
+      "target": "01J00000000000000000000023",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000026",
+      "target": "01J00000000000000000000022",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000026",
+      "target": "01J00000000000000000000024",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000027",
+      "target": "01J00000000000000000000022",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000027",
+      "target": "01J00000000000000000000023",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000028",
+      "target": "01J00000000000000000000022",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000028",
+      "target": "01J00000000000000000000024",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000029",
+      "target": "01J00000000000000000000030",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000029",
+      "target": "01J00000000000000000000031",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000032",
+      "target": "01J00000000000000000000029",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000032",
+      "target": "01J00000000000000000000030",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000033",
+      "target": "01J00000000000000000000029",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000033",
+      "target": "01J00000000000000000000031",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000034",
+      "target": "01J00000000000000000000029",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000034",
+      "target": "01J00000000000000000000030",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000035",
+      "target": "01J00000000000000000000029",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000035",
+      "target": "01J00000000000000000000031",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000036",
+      "target": "01J00000000000000000000037",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000036",
+      "target": "01J00000000000000000000038",
+      "label": "operates at"
+    },
+    {
+      "source": "01J00000000000000000000039",
+      "target": "01J00000000000000000000036",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000039",
+      "target": "01J00000000000000000000037",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000040",
+      "target": "01J00000000000000000000036",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000040",
+      "target": "01J00000000000000000000038",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000041",
+      "target": "01J00000000000000000000036",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000041",
+      "target": "01J00000000000000000000037",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000042",
+      "target": "01J00000000000000000000036",
+      "label": "member of"
+    },
+    {
+      "source": "01J00000000000000000000042",
+      "target": "01J00000000000000000000038",
+      "label": "found at"
+    },
+    {
+      "source": "01J00000000000000000000001",
+      "target": "01J00000000000000000000008",
+      "label": "distrusts: concealed weapons"
+    },
+    {
+      "source": "01J00000000000000000000008",
+      "target": "01J00000000000000000000015",
+      "label": "secretly funds"
+    },
+    {
+      "source": "01J00000000000000000000004",
+      "target": "01J00000000000000000000014",
+      "label": "receives evidence from"
+    },
+    {
+      "source": "01J00000000000000000000011",
+      "target": "01J00000000000000000000018",
+      "label": "signed a secret charter with"
+    },
+    {
+      "source": "01J00000000000000000000013",
+      "target": "01J00000000000000000000007",
+      "label": "sibling of"
+    },
+    {
+      "source": "01J00000000000000000000022",
+      "target": "01J00000000000000000000015",
+      "label": "negotiating with"
+    },
+    {
+      "source": "01J00000000000000000000029",
+      "target": "01J00000000000000000000001",
+      "label": "holds founding charter for"
+    },
+    {
+      "source": "01J00000000000000000000036",
+      "target": "01J00000000000000000000008",
+      "label": "opposes monopoly of"
+    },
+    {
+      "source": "01J00000000000000000000040",
+      "target": "01J00000000000000000000021",
+      "label": "secretly supplies"
+    }
+  ],
+  "history": [
+    {
+      "title": "The winter flood",
+      "date": "Before play",
+      "text": "The Broken Weir failed. Grain prices rose and the crown borrowed from the Silver Compact.",
+      "refs": [
+        "The Broken Weir",
+        "King Aldren",
+        "The Silver Compact"
+      ]
+    },
+    {
+      "title": "Session 1 · A ledger in the rain",
+      "date": "First session",
+      "text": "The party recovered Nera’s copied ledger at the Iron Gate and delivered it to Captain Mara Vey.",
+      "refs": [
+        "Nera Flint",
+        "The Iron Gate",
+        "Captain Mara Vey"
+      ]
+    },
+    {
+      "title": "Session 2 · Bread and lanterns",
+      "date": "Second session",
+      "text": "Brother Pell introduced the party to Fen. The party learned about the guild alliance but promised to protect the relief kitchens.",
+      "refs": [
+        "Brother Pell",
+        "Fen Darrow",
+        "The Lantern Assembly"
+      ]
+    },
+    {
+      "title": "Session 3 · The forgotten charter",
+      "date": "Latest session",
+      "text": "Ysra showed the party the insolvency clause. They agreed to seek a public hearing rather than release the weapons shipment to Rook.",
+      "refs": [
+        "Archivist Ysra",
+        "Rook Halden",
+        "Ember Archive"
+      ]
+    }
+  ]
+}

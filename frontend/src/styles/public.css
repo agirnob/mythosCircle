@@ -1,0 +1,292 @@
+.public-site {
+  --paper: var(--mc-text-primary);
+  --gold: var(--mc-interactive);
+  --muted: var(--mc-text-muted);
+  --rule: var(--mc-border);
+  background: var(--mc-app-bg);
+  color: var(--paper);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.public-site a {
+  color: inherit;
+}
+.public-site button {
+  cursor: pointer;
+}
+.public-site :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.public-site h1,
+.public-site h2,
+.public-site h3 {
+  font-family: var(--mc-display-font);
+  font-weight: 400;
+  line-height: 1.12;
+}
+.public-site h1 {
+  font-size: clamp(2.6rem, 6.7vw, 5.4rem);
+  margin: 0.4rem 0 1.1rem;
+}
+.public-site h2 {
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  margin: 0 0 0.75rem;
+}
+.public-site em {
+  color: var(--gold);
+  font-weight: 400;
+}
+.public-wrap,
+.public-nav,
+.public-footer,
+.consent-choice {
+  width: min(100% - 3rem, 68rem);
+  margin-inline: auto;
+}
+.public-nav,
+.public-footer,
+.consent-choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  padding-block: 1.3rem;
+}
+.public-nav {
+  border-bottom: 1px solid var(--rule);
+}
+.public-nav nav,
+.public-footer > div:last-child,
+.hero-actions,
+.consent-choice > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.3rem;
+}
+.public-nav a,
+.public-footer a {
+  text-decoration: none;
+}
+.public-nav a:hover,
+.public-footer a:hover {
+  text-decoration: underline;
+}
+.public-brand {
+  font: 1.4rem var(--mc-display-font);
+  white-space: nowrap;
+}
+.public-brand span,
+.public-brand i,
+.public-kicker {
+  color: var(--gold);
+}
+.public-menu-toggle {
+  display: none;
+}
+.public-button,
+.public-site a.public-button,
+.public-outline {
+  display: inline-flex;
+  background: var(--paper);
+  color: var(--mc-action-ink);
+  border: 1px solid var(--paper);
+  border-radius: 5px;
+  padding: 0.65rem 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.public-button:hover {
+  background: #fff7e8;
+}
+.public-outline,
+.public-menu-toggle {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--rule);
+}
+.public-button.small,
+.public-outline.small {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+}
+.public-text-link {
+  text-underline-offset: 4px;
+}
+.public-kicker {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.public-small,
+.section-intro,
+.launch-workflows p,
+.launch-faq details p,
+.launch-contact details p,
+.consent-choice p {
+  color: var(--muted);
+}
+.public-small,
+.public-footer,
+.consent-choice {
+  font-size: 0.84rem;
+}
+.launch-hero {
+  padding-block: clamp(3.4rem, 11vw, 7rem) clamp(2.6rem, 7vw, 5rem);
+}
+.launch-hero h1 {
+  max-width: 13ch;
+  letter-spacing: -0.04em;
+}
+.launch-hero .section-intro {
+  max-width: 47ch;
+  font-size: 1.12rem;
+  margin: 0 0 1.4rem;
+}
+.launch-workflows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.7rem;
+  padding-block: 2rem 3rem;
+  border-block: 1px solid var(--rule);
+}
+.launch-workflows p {
+  margin: 0;
+}
+.launch-faq {
+  max-width: 45rem;
+  padding-block: 3.5rem;
+}
+.launch-contact {
+  max-width: 45rem;
+  padding-bottom: 2rem;
+}
+.launch-faq details,
+.launch-contact details {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.75rem 0;
+  scroll-margin-top: 1rem;
+}
+.launch-faq summary,
+.launch-contact summary {
+  cursor: pointer;
+}
+.launch-faq details p {
+  margin: 0.5rem 0;
+}
+.public-footer,
+.consent-choice {
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+.public-footer button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.consent-choice p {
+  margin: 0;
+  flex: 1 1 280px;
+}
+.demo-page,
+.data-page {
+  max-width: 48rem;
+  padding-block: 3rem;
+}
+.data-page h2 {
+  margin-top: 2rem;
+}
+.public-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.public-form label {
+  display: grid;
+  gap: 0.3rem;
+}
+.public-form .full {
+  grid-column: 1 / -1;
+}
+.public-form input:not([type='checkbox']),
+.public-form textarea {
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--mc-app-bg-raised);
+  color: var(--paper);
+  padding: 0.6rem;
+}
+.public-form .check {
+  display: flex;
+  align-items: start;
+}
+.public-form .form-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.public-form .public-button {
+  justify-self: start;
+}
+.form-success {
+  color: var(--mc-canonical);
+}
+
+@media (max-width: 650px) {
+  .launch-workflows,
+  .public-form {
+    grid-template-columns: 1fr;
+  }
+  .public-menu-toggle {
+    display: inline-block;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+  }
+  .public-nav nav {
+    display: none;
+    width: 100%;
+  }
+  .public-nav nav.open {
+    display: flex;
+  }
+}
+
+.launch-preview {
+  margin: 0;
+  min-width: 0;
+}
+.launch-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.launch-preview figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+@media (min-width: 950px) {
+  .launch-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+  .launch-hero h1 {
+    font-size: clamp(3.5rem, 5.5vw, 4.75rem);
+  }
+}
+@media (max-width: 949px) {
+  .launch-preview {
+    margin-top: 1.8rem;
+  }
+}

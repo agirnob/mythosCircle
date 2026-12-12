@@ -56,6 +56,8 @@ const drafts = ref<Record<string, Record<string, unknown>>>({})
 /** Accepted candidates this session: candidateId -> new entity id. */
 const accepted = ref<Record<string, string>>({})
 
+const demoAuth = useAuthStore()
+const latestDemoAddition = computed(() => Object.values(accepted.value).at(-1))
 const socketGeneration = sessionGeneration()
 let disconnectSocket: (() => void) | null = null
 
@@ -431,6 +433,17 @@ function updateStatBlock(candidate: Candidate, value: Record<string, unknown> | 
       "
     />
 
+    <p v-if="demoAuth.isDemo" class="mc-muted">
+      Demo requests return a prewritten proposal for the selected record type.
+      You can review it and add it to your demo campaign.
+    </p>
+    <p v-if="demoAuth.isDemo && latestDemoAddition" role="status">
+      Added to your demo campaign.
+      <RouterLink
+        class="mc-link"
+        :to="{ name: 'entity', params: { id: campaignId, entityId: latestDemoAddition } }"
+      >Open in world →</RouterLink>
+    </p>
     <ErrorState
       v-if="loadError"
       title="Could not load the proposals."
@@ -464,7 +477,7 @@ function updateStatBlock(candidate: Candidate, value: Record<string, unknown> | 
         />
         <div class="mc-ask-footer">
           <button type="button" class="mc-btn" :disabled="asking || !ask.trim()" @click="submitAsk">
-            {{ asking ? 'Enqueuing…' : generating.length > 0 ? 'Ask again' : 'Generate' }}
+            {{ asking ? 'Submitting…' : demoAuth.isDemo ? 'Show sample proposal' : generating.length > 0 ? 'Ask again' : 'Generate' }}
           </button>
           <span class="mc-muted">Ctrl+Enter to send. The world is unchanged until you accept.</span>
         </div>

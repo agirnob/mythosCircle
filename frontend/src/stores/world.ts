@@ -1,3 +1,4 @@
+import { trackFirst } from '../lib/acquisition'
 import { sessionGeneration, SessionChangedError } from '../api/session'
 /**
  * World view store (spec-2-7; write surface added in spec-3-4).
@@ -25,6 +26,8 @@ import { defineStore } from 'pinia'
 
 import type { components } from '../api/schema'
 import { ApiError, apiFetch } from '../api/client'
+import { emberValeArtwork } from '../data/demoArtwork'
+import { useAuthStore } from './auth'
 import { useJobsStore } from './jobs'
 import type { WsMessage } from '../ws'
 
@@ -145,16 +148,20 @@ export const useWorldStore = defineStore('world', {
       )
       return rows.length > 0 ? rows[rows.length - 1]! : null
     },
-    /**
-     * The same-origin portrait file URL for an entity, or null — the ONE
-     * source of the media URL convention (story 7.1 review): the manifest
-     * row's entity_id + filename. The session cookie (path /api)
-     * authenticates the request; this is a resource URL, never an apiFetch.
-     */
+    /** Prefer campaign media, then use bundled artwork for a seeded demo record. */
     portraitSrc(campaignId: string, entityId: string): string | null {
       const row = this.portraitFor(campaignId, entityId)
-      return row
-        ? `/api/campaigns/${encodeURIComponent(campaignId)}/media/${encodeURIComponent(row.entity_id)}/${row.filename}`
+      if (row) {
+        return `/api/campaigns/${encodeURIComponent(campaignId)}/media/${encodeURIComponent(row.entity_id)}/${row.filename}`
+      }
+      const entities = this.byCampaign[campaignId]?.world?.entities
+      const entity = entities?.find((item) => item.id === entityId)
+      if (!entity || useAuthStore().account?.demo_campaign_id !== campaignId) return null
+      const original = entities?.find(
+        (item) => item.kind === entity.kind && item.name === entity.name,
+      )
+      return original?.id === entityId
+        ? (emberValeArtwork.get(`${entity.kind}:${entity.name}`) ?? null)
         : null
     },
     /** The LATEST reveal-video row for an entity, or null (newest
@@ -191,6 +198,8 @@ export const useWorldStore = defineStore('world', {
         method: 'POST',
         body: JSON.stringify(edge),
       })
+      trackFirst('first_relationship_created', true)
+      trackFirst('onboarding_completed', true)
       await this.fetchSnapshot(campaignId)
     },
     async updateEdgeCounter(campaignId: string, edgeId: string, counter: number): Promise<void> {

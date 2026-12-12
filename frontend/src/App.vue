@@ -10,7 +10,7 @@ const auth = useAuthStore()
 
 <template>
   <!-- Stage-1 shell (§7): sidebar workspace around the existing routes. -->
-  <AppShell v-if="auth.isAuthenticated">
+  <AppShell v-if="route.meta.requiresAuth && auth.isAuthenticated">
     <!-- Keep query navigation in the view; remount for path or account changes. -->
     <RouterView :key="`${auth.account?.id ?? 'anonymous'}:${route.path}`" />
   </AppShell>
@@ -26,20 +26,19 @@ const auth = useAuthStore()
   white-space: nowrap;
   padding: 0.55rem 0.9rem;
   border-radius: var(--mc-radius-sm);
-  background: linear-gradient(135deg, var(--mc-interactive-bright), var(--mc-interactive));
-  color: #fff;
+  background: var(--mc-text-primary);
+  color: var(--mc-action-ink);
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid transparent;
+  border: 1px solid var(--mc-text-primary);
   cursor: pointer;
-  box-shadow: 0 8px 22px var(--mc-glow-violet);
 }
 .mc-btn:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
 }
 .mc-btn-secondary {
-  background: rgba(19, 30, 46, 0.72);
+  background: var(--mc-surface-raised);
   border-color: var(--mc-border);
   color: var(--mc-text-secondary);
   font-weight: 500;
@@ -61,7 +60,7 @@ const auth = useAuthStore()
 .mc-input:focus,
 .mc-textarea:focus {
   border-color: var(--mc-interactive);
-  box-shadow: 0 0 0 3px var(--mc-glow-violet);
+  box-shadow: 0 0 0 3px var(--mc-accent-halo);
   outline: none;
 }
 .mc-link {

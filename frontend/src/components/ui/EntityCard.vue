@@ -15,7 +15,14 @@ defineProps<{
 
 <template>
   <article class="mc-entity-card">
-    <img v-if="portraitUrl" :src="portraitUrl" :alt="`Portrait of ${name}`" class="mc-entity-portrait" />
+    <img
+      v-if="portraitUrl"
+      :src="portraitUrl"
+      :alt="name"
+      class="mc-entity-portrait"
+      loading="lazy"
+      decoding="async"
+    />
     <div v-else class="mc-entity-portrait mc-entity-portrait-fallback" aria-hidden="true">
       {{ name.charAt(0).toUpperCase() }}
     </div>
@@ -40,19 +47,24 @@ defineProps<{
 <style scoped>
 .mc-entity-card {
   position: relative;
-  background: linear-gradient(160deg, rgba(19, 30, 46, 0.96), rgba(10, 18, 30, 0.96));
+  background: linear-gradient(160deg, var(--mc-surface-raised), var(--mc-app-bg-raised));
   border: 1px solid var(--mc-border);
   border-radius: var(--mc-radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.14);
-  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
 .mc-entity-card:hover {
   border-color: var(--mc-border-bright);
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25), 0 0 28px rgba(139, 108, 255, 0.08);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.25),
+    0 0 28px rgb(var(--mc-accent-rgb) / 0.08);
 }
 .mc-entity-portrait {
   width: 100%;
@@ -67,8 +79,8 @@ defineProps<{
   font-size: 2.5rem;
   color: var(--mc-interactive-bright);
   background:
-    radial-gradient(circle at 50% 50%, rgba(139, 108, 255, 0.25), transparent 32%),
-    linear-gradient(145deg, #17253a, #0b1320);
+    radial-gradient(circle at 50% 50%, rgb(var(--mc-accent-rgb) / 0.25), transparent 32%),
+    linear-gradient(145deg, var(--mc-surface-raised), var(--mc-app-bg-raised));
   font-family: var(--mc-display-font);
   font-size: 3rem;
 }

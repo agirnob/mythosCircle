@@ -1,3 +1,5 @@
+import { useAuthStore } from './auth'
+import { trackFirst } from '../lib/acquisition'
 /**
  * Proposed-candidate accept-screen store (spec-3-3).
  *
@@ -119,6 +121,7 @@ export const useCandidatesStore = defineStore('candidates', {
         `/api/campaigns/${encodeURIComponent(campaignId)}/candidates/${encodeURIComponent(candidateId)}/accept`,
         body === undefined ? { method: 'POST' } : { method: 'POST', body },
       )
+      if (!useAuthStore().isDemo) trackFirst('first_entity_created', true)
       this.byId[candidate.id] = candidate
       return candidate
     },
