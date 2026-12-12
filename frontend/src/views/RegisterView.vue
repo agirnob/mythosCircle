@@ -52,7 +52,7 @@ async function submit() {
         />
       </label>
       <p v-if="error" class="error">{{ error }}</p>
-      <button type="submit" :disabled="submitting">Create account</button>
+      <button class="mc-btn" type="submit" :disabled="submitting">Create account</button>
     </form>
     <p class="muted">Have an account? <RouterLink :to="{ name: 'login' }">Log in</RouterLink></p>
   </div>
@@ -74,8 +74,8 @@ label {
 input {
   padding: 0.5rem;
   border-radius: 6px;
-  border: 1px solid #2c3038;
-  background: #14161a;
+  border: 1px solid var(--mc-border);
+  background: var(--mc-input);
   color: inherit;
 }
 </style>

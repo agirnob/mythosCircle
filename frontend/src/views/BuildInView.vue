@@ -1121,7 +1121,7 @@ function mergeLines(result: unknown): string[] {
 }
 .seed {
   background:
-    radial-gradient(circle at 100% 0%, rgba(139, 108, 255, 0.12), transparent 23rem),
+    radial-gradient(circle at 100% 0%, rgb(var(--mc-accent-rgb) / 0.12), transparent 23rem),
     var(--mc-surface);
 }
 .seed > p {
@@ -1243,12 +1243,12 @@ function mergeLines(result: unknown): string[] {
 .mc-build-stepper .mc-build-step-active {
   color: var(--mc-text-primary);
   border-radius: var(--mc-radius-sm);
-  background: rgba(139, 108, 255, 0.14);
+  background: rgb(var(--mc-accent-rgb) / 0.14);
 }
 .mc-build-stepper .mc-build-step-active span {
   border-color: var(--mc-interactive);
   background: var(--mc-interactive);
-  color: #fff;
+  color: var(--mc-action-ink);
 }
 .mc-build-layout {
   display: grid;
@@ -1448,7 +1448,7 @@ function mergeLines(result: unknown): string[] {
 .mc-seed-input:focus {
   border-color: var(--mc-interactive);
   outline: none;
-  box-shadow: 0 0 0 3px var(--mc-glow-violet);
+  box-shadow: 0 0 0 3px var(--mc-accent-halo);
 }
 .mc-add-flat-seed {
   justify-self: start;

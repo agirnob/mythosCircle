@@ -42,7 +42,7 @@ onMounted(() => {
           src="/demo-overview.webp"
           alt="Mythos Circle campaign overview with navigation to the session journal, world directory, and graph"
           width="1264"
-          height="584"
+          height="884"
         />
         <figcaption>The Ember Vale in the Mythos Circle workspace</figcaption>
       </figure>

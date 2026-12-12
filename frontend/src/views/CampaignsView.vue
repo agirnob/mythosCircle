@@ -291,7 +291,7 @@ onMounted(async () => {
   border: 1px solid var(--mc-border-bright);
   border-radius: var(--mc-radius);
   background:
-    radial-gradient(circle at 0% 0%, rgba(139, 108, 255, 0.14), transparent 24rem),
+    radial-gradient(circle at 0% 0%, rgb(var(--mc-accent-rgb) / 0.14), transparent 24rem),
     var(--mc-surface);
 }
 .mc-create-intro h2 {

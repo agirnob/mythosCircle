@@ -113,7 +113,7 @@ async function logout() {
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  background: linear-gradient(90deg, rgba(13, 23, 36, 0.92), transparent 45%);
+  background: var(--mc-app-bg);
 }
 .mc-sidebar {
   width: var(--mc-sidebar-width);
@@ -123,7 +123,7 @@ async function logout() {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  background: rgba(10, 18, 30, 0.8);
+  background: var(--mc-app-bg-raised);
   backdrop-filter: blur(18px);
 }
 .mc-brand {
@@ -148,11 +148,10 @@ async function logout() {
   width: 1.9rem;
   height: 1.9rem;
   place-items: center;
-  border: 1px solid rgba(169, 148, 255, 0.7);
+  border: 1px solid rgb(var(--mc-accent-rgb) / 0.7);
   border-radius: 8px;
-  background: linear-gradient(145deg, rgba(139, 108, 255, 0.35), rgba(33, 188, 205, 0.16));
+  background: rgb(var(--mc-accent-rgb) / .12);
   color: var(--mc-interactive-bright);
-  box-shadow: 0 0 24px var(--mc-glow-violet);
 }
 .mc-nav-group {
   display: flex;
@@ -178,7 +177,7 @@ async function logout() {
 }
 .mc-nav-link.router-link-active {
   color: var(--mc-text-primary);
-  background: linear-gradient(90deg, rgba(139, 108, 255, 0.25), rgba(139, 108, 255, 0.06));
+  background: linear-gradient(90deg, rgb(var(--mc-accent-rgb) / 0.25), rgb(var(--mc-accent-rgb) / 0.06));
   box-shadow: inset 2px 0 0 var(--mc-interactive);
 }
 .mc-account {

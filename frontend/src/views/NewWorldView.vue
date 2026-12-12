@@ -493,7 +493,7 @@ const demoAuth = useAuthStore()
   border: 1px solid var(--mc-border);
   border-radius: var(--mc-radius);
   background:
-    radial-gradient(circle at 100% 0%, rgba(139, 108, 255, 0.14), transparent 13rem),
+    radial-gradient(circle at 100% 0%, rgb(var(--mc-accent-rgb) / 0.14), transparent 13rem),
     var(--mc-surface);
 }
 .mc-rail-kicker {

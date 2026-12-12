@@ -1,9 +1,9 @@
 .public-site {
-  --paper: #ede6d7;
-  --gold: #c5a878;
-  --muted: #b4bec7;
-  --rule: #35434f;
-  background: #101923;
+  --paper: var(--mc-text-primary);
+  --gold: var(--mc-interactive);
+  --muted: var(--mc-text-muted);
+  --rule: var(--mc-border);
+  background: var(--mc-app-bg);
   color: var(--paper);
   line-height: 1.6;
   min-height: 100vh;
@@ -91,7 +91,7 @@
 .public-outline {
   display: inline-flex;
   background: var(--paper);
-  color: #16212a;
+  color: var(--mc-action-ink);
   border: 1px solid var(--paper);
   border-radius: 5px;
   padding: 0.65rem 1rem;
@@ -217,7 +217,7 @@
 .public-form textarea {
   width: 100%;
   border: 1px solid var(--rule);
-  background: #0b1320;
+  background: var(--mc-app-bg-raised);
   color: var(--paper);
   padding: 0.6rem;
 }

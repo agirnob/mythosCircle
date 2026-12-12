@@ -205,7 +205,7 @@ const renderNodes = computed<GraphRenderNode[]>(() => {
   }
   return kept.map((node) => ({
     ...node,
-    portraitUrl: node.hasPortrait ? world.portraitSrc(campaignId, node.id) : null,
+    portraitUrl: world.portraitSrc(campaignId, node.id),
     initial: avatarInitial(node.name),
   }))
 })

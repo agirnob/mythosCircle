@@ -375,7 +375,7 @@ const demoAuth = useAuthStore()
 
 <style scoped>
 .card {
-  border: 1px solid #2c3038;
+  border: 1px solid var(--mc-border);
   border-radius: 6px;
   padding: 0.75rem;
   margin: 0.75rem 0;
@@ -392,23 +392,23 @@ select,
 textarea {
   padding: 0.4rem;
   border-radius: 6px;
-  border: 1px solid #2c3038;
-  background: #14161a;
+  border: 1px solid var(--mc-border);
+  background: var(--mc-input);
   color: inherit;
 }
 .violations {
   margin: 0.35rem 0;
-  color: #ff8c8c;
+  color: var(--mc-danger);
   font-size: 0.85rem;
 }
 .error {
-  color: #ff8c8c;
+  color: var(--mc-danger);
 }
 .success {
   color: #8fdd8f;
 }
 .muted {
-  color: #9aa0a6;
+  color: var(--mc-text-muted);
 }
 .muted.small {
   font-size: 0.85rem;
@@ -429,17 +429,17 @@ textarea {
   margin: 0;
 }
 .job dt {
-  color: #9aa0a6;
+  color: var(--mc-text-muted);
 }
 .job-row + .job-row {
-  border-top: 1px solid #2c3038;
+  border-top: 1px solid var(--mc-border);
   margin-top: 0.75rem;
   padding-top: 0.75rem;
 }
 .link {
   background: none;
   border: none;
-  color: #8ab4ff;
+  color: var(--mc-interactive-bright);
   cursor: pointer;
   padding: 0;
   font: inherit;

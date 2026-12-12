@@ -128,7 +128,7 @@ const focusOneHop = computed<OneHop | null>(() =>
 const graphNodes = computed<GraphRenderNode[]>(() =>
   (baseGraph.value?.nodes ?? []).map((node) => ({
     ...node,
-    portraitUrl: node.hasPortrait ? world.portraitSrc(campaignId, node.id) : null,
+    portraitUrl: world.portraitSrc(campaignId, node.id),
     initial: avatarInitial(node.name),
   })),
 )
@@ -527,7 +527,7 @@ const demoAuth = useAuthStore()
         <img
           v-if="world.portraitSrc(campaignId, entity.id)"
           :src="world.portraitSrc(campaignId, entity.id)!"
-          :alt="`Portrait of ${entity.name}`"
+          :alt="entity.name"
           class="mc-entity-hero-portrait"
         />
         <div v-else class="mc-entity-hero-portrait mc-entity-hero-fallback" aria-hidden="true">
@@ -1032,7 +1032,7 @@ const demoAuth = useAuthStore()
   border: 1px solid var(--mc-border);
   border-radius: var(--mc-radius);
   background:
-    radial-gradient(circle at 20% 15%, rgba(139, 108, 255, 0.11), transparent 17rem),
+    radial-gradient(circle at 20% 15%, rgb(var(--mc-accent-rgb) / 0.11), transparent 17rem),
     linear-gradient(135deg, rgba(19, 30, 46, 0.92), rgba(10, 18, 30, 0.72));
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.16);
 }
@@ -1085,8 +1085,8 @@ const demoAuth = useAuthStore()
   color: var(--mc-interactive-bright);
   font-family: var(--mc-display-font);
   background:
-    radial-gradient(circle at 50% 50%, rgba(139, 108, 255, 0.28), transparent 34%),
-    linear-gradient(145deg, #17253a, #0b1320);
+    radial-gradient(circle at 50% 50%, rgb(var(--mc-accent-rgb) / 0.28), transparent 34%),
+    linear-gradient(145deg, var(--mc-surface-raised), var(--mc-app-bg-raised));
 }
 .mc-entity-hero-name {
   margin: 0.5rem 0 0;
