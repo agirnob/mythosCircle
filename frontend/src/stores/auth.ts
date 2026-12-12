@@ -9,7 +9,7 @@ import { useJobsStore } from './jobs'
 import { useWorldStore } from './world'
 import { useTonightStore } from './tonight'
 
-type Account = components['schemas']['AccountResponse']
+type Account = components['schemas']['AccountResponse'] & { demo_campaign_id?: string | null }
 export const useAuthStore = defineStore('auth', () => {
   const account = ref<Account | null>(null)
   const hydrated = ref(false)
@@ -19,6 +19,7 @@ export const useAuthStore = defineStore('auth', () => {
     capabilityGeneration++
     if (account.value) account.value = { ...account.value, is_admin: false }
   }
+  const isDemo = computed(() => Boolean(account.value?.demo_campaign_id))
   const isAuthenticated = computed(() => account.value !== null)
   const privateStores = [
     useCampaignsStore(),
@@ -66,6 +67,18 @@ export const useAuthStore = defineStore('auth', () => {
       body: JSON.stringify({ email, password }),
     })
   }
+  async function openDemo() {
+    const current = await apiFetch<Account>('/api/public/demo', {
+      method: 'POST',
+      body: '{}',
+    })
+    if (!current.demo_campaign_id) throw new Error('Demo campaign missing')
+    capabilityGeneration++
+    account.value = current
+    hydrated.value = true
+    return current.demo_campaign_id
+  }
+
   async function logout() {
     // Hide private data immediately, before waiting for the server.
     clearSession()
@@ -80,6 +93,8 @@ export const useAuthStore = defineStore('auth', () => {
     hydrated,
     isAuthenticated,
     isAdmin,
+    isDemo,
+    openDemo,
     denyAdmin,
     hydrate,
     login,

@@ -149,6 +149,7 @@ function sectionTitle(kind: string): string {
 function worldExportUrl(format: 'markdown' | 'html'): string {
   return `/api/campaigns/${encodeURIComponent(campaignId)}/export?format=${format}`
 }
+const demoAuth = useAuthStore()
 </script>
 
 <template>
@@ -364,7 +365,10 @@ function worldExportUrl(format: 'markdown' | 'html'): string {
             <p class="mc-rail-kicker">Keep shaping</p>
             <h2>Next move</h2>
             <nav class="mc-rail-actions" aria-label="World actions">
-              <RouterLink :to="{ name: 'build-in', params: { id: campaignId } }">
+              <RouterLink
+                v-if="!demoAuth.isDemo"
+                :to="{ name: 'build-in', params: { id: campaignId } }"
+              >
                 <span>Guided build</span><span aria-hidden="true">→</span>
               </RouterLink>
               <RouterLink :to="{ name: 'ask', params: { id: campaignId } }">

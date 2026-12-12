@@ -11,6 +11,7 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
+import DemoTour from './DemoTour.vue'
 import { useAuthStore } from '../../stores/auth'
 
 const route = useRoute()
@@ -20,8 +21,9 @@ const auth = useAuthStore()
 const campaignId = computed(() => route.params.id as string | undefined)
 
 async function logout() {
+  const wasDemo = auth.isDemo
   await auth.logout()
-  await router.push({ name: 'login' })
+  await router.push({ name: wasDemo ? 'landing' : 'login' })
 }
 </script>
 
@@ -29,7 +31,14 @@ async function logout() {
   <div class="mc-shell">
     <a href="#main-content" class="mc-skip-link">Skip to content</a>
     <aside class="mc-sidebar" aria-label="Campaign workspace">
-      <RouterLink :to="{ name: 'campaigns' }" class="mc-brand">
+      <RouterLink
+        :to="
+          auth.isDemo
+            ? { name: 'overview', params: { id: auth.account?.demo_campaign_id } }
+            : { name: 'campaigns' }
+        "
+        class="mc-brand"
+      >
         <span class="mc-brand-mark" aria-hidden="true">✦</span>
         <span>mythos<span>Circle</span></span>
       </RouterLink>
@@ -57,7 +66,11 @@ async function logout() {
           >
             Add character
           </RouterLink>
-          <RouterLink :to="{ name: 'build-in', params: { id: campaignId } }" class="mc-nav-link">
+          <RouterLink
+            v-if="!auth.isDemo"
+            :to="{ name: 'build-in', params: { id: campaignId } }"
+            class="mc-nav-link"
+          >
             Guided Build
           </RouterLink>
         </nav>
@@ -78,13 +91,16 @@ async function logout() {
         <RouterLink :to="{ name: 'admin' }" class="mc-nav-link">Admin users</RouterLink>
       </nav>
       <div class="mc-account">
-        <span v-if="auth.isAuthenticated" class="mc-account-email">{{ auth.account?.email }}</span>
+        <span v-if="auth.isAuthenticated" class="mc-account-email">{{
+          auth.isDemo ? 'Demo visitor' : auth.account?.email
+        }}</span>
         <button v-if="auth.isAuthenticated" type="button" class="mc-btn-ghost" @click="logout">
-          Log out
+          {{ auth.isDemo ? 'Leave demo' : 'Log out' }}
         </button>
       </div>
     </aside>
     <main id="main-content" class="mc-main" tabindex="-1">
+      <DemoTour v-if="auth.isDemo && campaignId" :campaign-id="campaignId" />
       <slot />
     </main>
   </div>

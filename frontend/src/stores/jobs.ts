@@ -1,3 +1,4 @@
+import { useAuthStore } from './auth'
 import { trackFirst } from '../lib/acquisition'
 import { defineStore } from 'pinia'
 
@@ -204,6 +205,7 @@ export const useJobsStore = defineStore('jobs', {
         }
       }
       if (
+        !useAuthStore().isDemo &&
         cached &&
         cached.state !== 'succeeded' &&
         job.state === 'succeeded' &&

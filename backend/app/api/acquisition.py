@@ -1,19 +1,27 @@
-"""Bounded public intake. No campaign access, model calls or arbitrary analytics properties."""
+"""Bounded public intake and guest workspace provisioning."""
 
 import os
 import threading
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from app.api.admin import get_admin_account
-from app.api.auth import _client_ip
+from app.api.auth import (
+    COOKIE_NAME,
+    AccountResponse,
+    _account_response,
+    _client_ip,
+    _set_session_cookie,
+)
 from app.core.ratelimit import AttemptLimiter
-from app.store import acquisition, models
+from app.store import acquisition, demo, models
+from app.store.auth import get_session_account
 
 router = APIRouter()
 _limiter = AttemptLimiter(max_attempts=120, window_seconds=3600)
+_demo_starts = AttemptLimiter(max_attempts=80, window_seconds=3600)
 _forms = AttemptLimiter(max_attempts=5, window_seconds=3600)
 _global = AttemptLimiter(max_attempts=20_000, window_seconds=86400)
 _lock = threading.Lock()
@@ -119,3 +127,34 @@ def report(current: Annotated[models.Account, Depends(get_admin_account)]) -> di
 @router.get("/api/admin/acquisition/requests")
 def requests(current: Annotated[models.Account, Depends(get_admin_account)]) -> list[dict]:
     return acquisition.requests()
+
+
+@router.post("/api/public/demo", response_model=AccountResponse)
+def start_demo(
+    request: Request,
+    response: Response,
+    token: Annotated[str | None, Cookie(alias=COOKIE_NAME)] = None,
+) -> AccountResponse:
+    response.headers["Cache-Control"] = "no-store"
+    if request.headers.get("sec-fetch-site") == "cross-site":
+        raise HTTPException(403, "Same-origin requests required.")
+    current = get_session_account(token) if token else None
+    if current:
+        account = _account_response(current, request)
+        if account.demo_campaign_id:
+            return account
+        raise HTTPException(409, "Sign out of your account to try the temporary demo.")
+    # The proxy can aggregate visitors under one peer. Use a service-wide
+    # creation limit and a separate cap on provisioned workspaces.
+    with _lock:
+        if not _demo_starts.allowed("all"):
+            raise HTTPException(429, "The demo is busy. Please try again shortly.")
+        _demo_starts.record("all")
+    try:
+        raw_token, account, _workspace = demo.start()
+    except demo.DemoCapacityError as exc:
+        raise HTTPException(429, "The demo is busy. Please try again shortly.") from exc
+    _set_session_cookie(
+        response, raw_token, secure=request.url.scheme == "https", max_age=demo.TTL_SECONDS
+    )
+    return _account_response(account, request)

@@ -255,6 +255,7 @@ const recentJobs = computed(() => jobs
   .forCampaign(campaignId)
   .filter((job) => job.kind === 'add_character')
   .slice(0, 5))
+const demoAuth = useAuthStore()
 </script>
 
 <template>
@@ -306,7 +307,7 @@ const recentJobs = computed(() => jobs
         </button>
       </div>
 
-      <p class="actions">
+      <p v-if="!demoAuth.isDemo" class="actions">
         <button type="button" class="link" :disabled="submitting" @click="addSheet">
           Add another character to this batch
         </button>
@@ -317,12 +318,12 @@ const recentJobs = computed(() => jobs
           <li v-for="violation in payloadViolations" :key="violation">{{ violation }}</li>
         </ul>
         <p v-if="submitError" class="error">{{ submitError }}</p>
-        <p v-if="serverViolations.length" class="error">
+        <div v-if="serverViolations.length" class="error">
           The API rejected the submission:
           <ul v-if="serverViolations" class="violations">
             <li v-for="violation in serverViolations" :key="violation">{{ violation }}</li>
           </ul>
-        </p>
+        </div>
         <p v-if="startedJobId" class="success">
           Job started ({{ startedJobId }}) — the worker validates the batch inside its
           transaction and commits fresh characters. Watch the

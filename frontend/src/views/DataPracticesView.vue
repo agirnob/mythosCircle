@@ -13,8 +13,10 @@ import PublicLayout from '../components/public/PublicLayout.vue'
       </p>
       <h2>Your campaign</h2>
       <p>
-        Campaign endpoints require the owner’s authenticated account. The public demo is a separate
-        static fixture with no access to user campaigns. There is no shared player access workflow.
+        Campaign endpoints require the owner’s authenticated account. Each demo visitor receives a
+        temporary copy of a sample campaign, isolated from other campaigns. Demo access expires
+        after two hours and the copy is removed during scheduled cleanup. There is no shared player
+        access workflow.
       </p>
       <h2>Export and deletion</h2>
       <p>
@@ -35,7 +37,8 @@ import PublicLayout from '../components/public/PublicLayout.vue'
         Operator settings support local/OpenAI-compatible endpoints and external providers including
         Gemini and OpenRouter. The repository does not establish a universal no-training promise or
         provider retention policy. Ask your instance operator which provider is active before
-        submitting sensitive material. The public demo makes no AI requests.
+        submitting sensitive material. Ask the World in the demo returns a prewritten proposal
+        without contacting a model.
       </p>
       <h2>Optional analytics</h2>
       <p>

@@ -35,7 +35,7 @@ from app.core.public_intake import PublicIntakeLimit
 from app.core.settings import admin_account_ids, cookie_secure_override
 from app.pipeline.worker import worker_loop
 from app.store import acquisition as acquisition_store
-from app.store import init_app_db
+from app.store import demo, init_app_db
 from app.store.jobs import recover_stale_running
 
 #: Set to "1" in the test environment to disable the background worker.
@@ -59,6 +59,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     worker_stop = asyncio.Event()
     worker = None
     acquisition_store.prune()
+    demo.prune()
 
     async def prune_acquisition() -> None:
         while not worker_stop.is_set():
@@ -66,6 +67,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
                 await asyncio.wait_for(worker_stop.wait(), timeout=3600)
             except TimeoutError:
                 await asyncio.to_thread(acquisition_store.prune)
+                await asyncio.to_thread(demo.prune)
 
     cleanup = asyncio.create_task(prune_acquisition())
     if os.environ.get(TESTING_ENV) != "1":

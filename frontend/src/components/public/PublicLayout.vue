@@ -9,7 +9,7 @@ const route = useRoute()
 function choose(value: boolean) {
   setAnalyticsConsent(value)
   consent.value = value ? 'yes' : 'no'
-  if (value) track(route.name === 'landing' ? 'landing_page_view' : 'demo_opened')
+  if (value && route.name === 'landing') track('landing_page_view')
 }
 </script>
 <template>
@@ -32,18 +32,14 @@ function choose(value: boolean) {
         aria-label="Main navigation"
         @click="menu = false"
       >
-        <RouterLink to="/#features">Features</RouterLink><RouterLink to="/demo">Demo</RouterLink
-        ><RouterLink to="/#how-it-works">How it works</RouterLink
-        ><RouterLink to="/#feedback">Feedback</RouterLink><RouterLink to="/#faq">FAQ</RouterLink
-        ><RouterLink to="/login">Sign in</RouterLink
-        ><RouterLink class="public-button small" to="/register">Get started ↗</RouterLink>
+        <RouterLink to="/demo">Demo</RouterLink>
+        <RouterLink to="/login">Sign in</RouterLink>
       </nav>
     </header>
     <main id="public-main"><slot /></main>
     <footer class="public-footer">
       <div>
         <RouterLink class="public-brand" to="/">✧ Mythos <i>Circle</i></RouterLink>
-        <p>A home for the world behind your story.</p>
       </div>
       <div>
         <RouterLink to="/data-practices">Privacy &amp; data practices</RouterLink
@@ -51,14 +47,11 @@ function choose(value: boolean) {
         ><RouterLink to="/#bring-your-world">Campaign setup</RouterLink
         ><button @click="consent = null">Analytics preferences</button>
       </div>
-      <p class="public-small">
-        An evolving, independent campaign tool. Your feedback shapes what comes next.
-      </p>
     </footer>
     <aside v-if="consent === null" class="consent-choice" aria-label="Optional analytics">
       <p>
-        <strong>Help us make the first session better?</strong> Optional analytics measures visits
-        and feature use. No campaign text or AI prompts.
+        <strong>Optional analytics</strong> Measures visits and feature use. No campaign text or AI
+        prompts.
         <RouterLink to="/data-practices">Details</RouterLink>
       </p>
       <div>

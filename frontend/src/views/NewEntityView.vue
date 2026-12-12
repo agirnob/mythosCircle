@@ -12,6 +12,7 @@
  * regeneration, portraits) stays in the existing surfaces, linked from
  * here.
  */
+import { useAuthStore } from '../stores/auth'
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { sessionGeneration, SessionChangedError } from '../api/session'
 import { requestKey } from '../api/journal'
@@ -498,6 +499,7 @@ async function createEdge(edge: {
     edgeBusy.value = false
   }
 }
+const demoAuth = useAuthStore()
 </script>
 
 <template>
@@ -537,7 +539,7 @@ async function createEdge(edge: {
           <p v-if="titleMeta" class="mc-entity-hero-meta">{{ titleMeta }}</p>
           <p v-if="worldBlock.alignment" class="mc-muted">{{ worldBlock.alignment }}</p>
           <p v-if="worldBlock.location" class="mc-muted">{{ worldBlock.location }}</p>
-          <p class="mc-entity-hero-actions">
+          <p v-if="!demoAuth.isDemo" class="mc-entity-hero-actions">
             <button v-if="!editMode" type="button" class="mc-btn" @click="startEdit">Edit</button>
             <button
               v-if="!regenOpen"
@@ -616,7 +618,7 @@ async function createEdge(edge: {
         </div>
       </header>
 
-      <EntityMediaActions :campaign-id="campaignId" :entity="entity" />
+      <EntityMediaActions v-if="!demoAuth.isDemo" :campaign-id="campaignId" :entity="entity" />
 
       <template v-if="editMode">
         <SectionHeader title="Edit" meta="one revision per save" />

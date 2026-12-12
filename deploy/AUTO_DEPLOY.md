@@ -234,10 +234,13 @@ the existing database backup, and pruned on startup/hourly (90 days for events,
 publishing a broader data-retention policy.
 
 nginx bounds public intake bodies, caches hashed assets, and adds noindex/no-store
-headers to private UI routes. The demo ships a static, read-only fixture and
-makes zero inference calls; all existing private campaign APIs keep their owner
-checks. Keep the single API worker. Review edge rate limiting and real-client-IP
-handling if the proxy aggregates visitors into a single peer quota.
+headers to private UI routes. The demo creates a visitor-owned sample campaign with a two-hour session.
+Existing owner checks apply. Demo writes are limited to manual character
+creation and sample proposal submission and review. The worker returns sample
+proposals without invoking models, and rejects other generation kinds. Demo
+creation is capped at 80 attempts an hour service-wide and 100 stored workspaces.
+Expired demo accounts, their sessions, and campaigns are removed on startup and
+hourly. Keep the single API worker.
 
 See [acquisition audit](../docs/acquisition/AUDIT.md) and
 [implementation/configuration](../docs/acquisition/IMPLEMENTATION.md) for actual

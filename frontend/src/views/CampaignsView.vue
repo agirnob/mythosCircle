@@ -140,9 +140,7 @@ onMounted(async () => {
       </p>
       <p>
         <RouterLink to="/demo">Explore the example world</RouterLink> ·
-        <RouterLink to="/#bring-your-world"
-          >Bring an existing campaign / request setup help</RouterLink
-        >
+        <RouterLink to="/#faq">Bring an existing campaign / request setup help</RouterLink>
       </p>
     </aside>
     <form class="create mc-create-world" @submit.prevent="create">

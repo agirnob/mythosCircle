@@ -144,6 +144,22 @@ router.beforeEach(async (to) => {
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
     return { name: 'login', query: { next: to.fullPath } }
   }
+  if (auth.isDemo && to.meta.requiresAuth) {
+    const supported = [
+      'overview',
+      'world',
+      'entity',
+      'entity-section',
+      'graph',
+      'tonight',
+      'ask',
+      'add-character',
+    ]
+    const id = auth.account?.demo_campaign_id
+    if (to.params.id !== id || !supported.includes(String(to.name))) {
+      return { name: 'overview', params: { id } }
+    }
+  }
   if (to.meta.requiresAdmin) {
     try {
       await auth.hydrate()
@@ -153,7 +169,7 @@ router.beforeEach(async (to) => {
     if (!auth.isAuthenticated) return { name: 'login', query: { next: to.fullPath } }
     if (!auth.isAdmin) return { name: 'campaigns', query: { notice: 'admin-access-denied' } }
   }
-  if ((to.name === 'login' || to.name === 'register') && auth.isAuthenticated) {
+  if ((to.name === 'login' || to.name === 'register') && auth.isAuthenticated && !auth.isDemo) {
     return { name: 'campaigns' }
   }
   return true
@@ -163,8 +179,14 @@ export default router
 
 router.afterEach((to) => {
   if (to.meta.requiresAuth && to.params.id) {
-    track('campaign_opened', true)
-    trackVisit(true)
+    const isDemo = useAuthStore().isDemo
+    if (isDemo) {
+      if (to.name === 'entity') track('demo_entity_viewed')
+      if (to.name === 'graph') track('demo_graph_opened')
+    } else {
+      track('campaign_opened', true)
+      trackVisit(true)
+    }
   }
   document.title =
     to.name === 'landing'
@@ -180,10 +202,11 @@ router.afterEach((to) => {
     robots.name = 'robots'
     document.head.appendChild(robots)
   }
-  robots.content = to.meta.publicMarketing ? 'index,follow' : 'noindex,nofollow'
+  robots.content =
+    to.meta.publicMarketing && to.name !== 'demo' ? 'index,follow' : 'noindex,nofollow'
   const origin = import.meta.env.VITE_PUBLIC_URL
   let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  if (origin && to.meta.publicMarketing) {
+  if (origin && to.meta.publicMarketing && to.name !== 'demo') {
     if (!canonical) {
       canonical = document.createElement('link')
       canonical.rel = 'canonical'

@@ -541,3 +541,12 @@ class AcquisitionRequest(Base):
     kind: Mapped[str] = mapped_column(String(20))
     payload: Mapped[dict[str, Any]] = mapped_column(JSON)
     created_at: Mapped[str] = mapped_column(String(40), index=True)
+
+
+class DemoWorkspace(Base):
+    """An expiring, visitor-owned copy of the editorial demo campaign."""
+
+    __tablename__ = "demo_workspace"
+    account_id: Mapped[str] = mapped_column(ForeignKey("account.id"), primary_key=True)
+    campaign_id: Mapped[str] = mapped_column(String(26), unique=True)
+    expires_at: Mapped[str] = mapped_column(String(40), index=True)
