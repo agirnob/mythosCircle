@@ -1,3 +1,4 @@
+import { trackFirst } from '../lib/acquisition'
 import { sessionGeneration, SessionChangedError } from '../api/session'
 /**
  * World view store (spec-2-7; write surface added in spec-3-4).
@@ -191,6 +192,8 @@ export const useWorldStore = defineStore('world', {
         method: 'POST',
         body: JSON.stringify(edge),
       })
+      trackFirst('first_relationship_created', true)
+      trackFirst('onboarding_completed', true)
       await this.fetchSnapshot(campaignId)
     },
     async updateEdgeCounter(campaignId: string, edgeId: string, counter: number): Promise<void> {

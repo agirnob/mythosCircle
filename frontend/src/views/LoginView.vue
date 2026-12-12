@@ -19,7 +19,7 @@ async function submit() {
   submitting.value = true
   try {
     await auth.login(email.value, password.value)
-    const next = typeof route.query.next === 'string' ? route.query.next : '/'
+    const next = typeof route.query.next === 'string' ? route.query.next : '/worlds'
     await router.push(next)
   } catch (err) {
     error.value = err instanceof ApiError ? err.message : 'Login failed.'
@@ -31,7 +31,8 @@ async function submit() {
 
 <template>
   <div class="card auth-card">
-    <h1>Log in</h1>
+    <RouterLink to="/">← Mythos Circle</RouterLink>
+    <h1>Sign in to your worlds</h1>
     <form @submit.prevent="submit">
       <label>
         Email

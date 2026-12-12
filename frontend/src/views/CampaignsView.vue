@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { track, trackVisit } from '../lib/acquisition'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import type { components } from '../api/schema'
 import { ApiError } from '../api/client'
@@ -12,6 +13,7 @@ import { useCampaignsStore } from '../stores/campaigns'
 type Campaign = components['schemas']['CampaignResponse']
 
 const route = useRoute()
+const router = useRouter()
 const noticeDismissed = ref(false)
 const campaigns = useCampaignsStore()
 const loadError = ref<string | null>(null)
@@ -25,19 +27,22 @@ const creating = ref(false)
 const themeError = ref<string | null>(null)
 
 async function create() {
+  track('world_creation_started', true)
   createError.value = null
   creating.value = true
   try {
-    await campaigns.create({
+    const created = await campaigns.create({
       title: title.value.trim(),
       theme: theme.value.trim(),
       description: description.value.trim(),
       custom_lore: customLore.value.trim(),
     })
+    track('world_created', true)
     title.value = ''
     theme.value = ''
     description.value = ''
     customLore.value = ''
+    await router.push({ name: 'overview', params: { id: created.id } })
   } catch (err) {
     createError.value = err instanceof ApiError ? err.message : 'Could not create the world.'
   } finally {
@@ -93,6 +98,7 @@ async function confirmDelete(campaign: Campaign) {
 }
 
 onMounted(async () => {
+  trackVisit(true)
   try {
     await campaigns.list()
   } catch (err) {
@@ -126,6 +132,19 @@ onMounted(async () => {
       description="Choose a campaign to continue, or start a new one."
     />
 
+    <aside class="mc-onboarding-choices" aria-label="Ways to get started">
+      <h2>Start with your next session.</h2>
+      <p>
+        Create a world below, add one character manually, then connect what matters. Guided building
+        is available inside each world.
+      </p>
+      <p>
+        <RouterLink to="/demo">Explore the example world</RouterLink> ·
+        <RouterLink to="/#bring-your-world"
+          >Bring an existing campaign / request setup help</RouterLink
+        >
+      </p>
+    </aside>
     <form class="create mc-create-world" @submit.prevent="create">
       <div class="mc-create-intro">
         <p class="mc-eyebrow">A new story</p>
@@ -399,5 +418,24 @@ onMounted(async () => {
     flex: 1 1 auto;
     text-align: center;
   }
+}
+</style>
+
+<style scoped>
+.mc-onboarding-choices {
+  border: 1px solid var(--mc-border);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--mc-radius);
+}
+.mc-onboarding-choices h2 {
+  margin: 0;
+  font-family: var(--mc-display-font);
+}
+.mc-onboarding-choices p {
+  color: var(--mc-text-secondary);
+}
+.mc-onboarding-choices a {
+  color: var(--mc-canonical);
 }
 </style>

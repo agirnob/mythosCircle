@@ -14,6 +14,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
 from app.api import (
+    acquisition,
     admin,
     auth,
     campaigns,
@@ -30,8 +31,10 @@ from app.api import (
 )
 from app.core.errors import register_error_handlers
 from app.core.logging_setup import setup_logging
+from app.core.public_intake import PublicIntakeLimit
 from app.core.settings import admin_account_ids, cookie_secure_override
 from app.pipeline.worker import worker_loop
+from app.store import acquisition as acquisition_store
 from app.store import init_app_db
 from app.store.jobs import recover_stale_running
 
@@ -55,13 +58,24 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     await ws.hub.start()
     worker_stop = asyncio.Event()
     worker = None
+    acquisition_store.prune()
+
+    async def prune_acquisition() -> None:
+        while not worker_stop.is_set():
+            try:
+                await asyncio.wait_for(worker_stop.wait(), timeout=3600)
+            except TimeoutError:
+                await asyncio.to_thread(acquisition_store.prune)
+
+    cleanup = asyncio.create_task(prune_acquisition())
     if os.environ.get(TESTING_ENV) != "1":
         worker = asyncio.create_task(worker_loop(worker_stop), name="jobs-worker")
     try:
         yield
     finally:
+        worker_stop.set()
+        await cleanup
         if worker is not None:
-            worker_stop.set()
             await asyncio.gather(worker, return_exceptions=True)
         await ws.hub.stop()
 
@@ -79,6 +93,7 @@ def create_app() -> FastAPI:
             response.headers["Cache-Control"] = "no-store"
         return response
 
+    application.add_middleware(PublicIntakeLimit)
     setup_logging()  # JSON-lines file logging first — every handler logs structured
     register_error_handlers(application)
     # Fail boot loudly on a garbage MYTHOSCIRCLE_COOKIE_SECURE (spec-6-4):
@@ -88,6 +103,7 @@ def create_app() -> FastAPI:
     application.state.admin_account_ids = admin_account_ids()
     init_app_db()  # world store: schema + WAL, idempotent
     recover_stale_running()  # AR11: re-queue a crashed worker's running job
+    application.include_router(acquisition.router)
     application.include_router(auth.router)
     application.include_router(admin.router)
     application.include_router(campaigns.router)

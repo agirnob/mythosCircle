@@ -108,3 +108,16 @@ describe('administrator navigation authorization', () => {
     expect(auth.isAdmin).toBe(false)
   })
 })
+
+describe('public acquisition navigation', () => {
+  it('does not hydrate authentication for public pages and keeps worlds protected', async () => {
+    setActivePinia(createPinia())
+    const auth = useAuthStore()
+    const hydrate = vi.spyOn(auth, 'hydrate')
+    await router.push('/demo')
+    expect(router.currentRoute.value.name).toBe('demo')
+    expect(hydrate).not.toHaveBeenCalled()
+    expect(router.resolve('/worlds').meta.requiresAuth).toBe(true)
+    expect(router.resolve('/').name).toBe('landing')
+  })
+})

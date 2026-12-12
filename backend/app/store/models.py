@@ -517,3 +517,27 @@ class AdminLLMSettings(Base):
     __table_args__ = (CheckConstraint("id = 1", name="ck_admin_llm_singleton"),)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     settings: Mapped[dict[str, Any]] = mapped_column(JSON)
+
+
+class AcquisitionEvent(Base):
+    """Consented, pseudonymous funnel data; never campaign content."""
+
+    __tablename__ = "acquisition_event"
+    id: Mapped[str] = mapped_column(String(26), primary_key=True)
+    visitor: Mapped[str] = mapped_column(String(32), index=True)
+    name: Mapped[str] = mapped_column(String(60), index=True)
+    source: Mapped[str] = mapped_column(String(40))
+    medium: Mapped[str] = mapped_column(String(40))
+    campaign: Mapped[str] = mapped_column(String(40))
+    registered: Mapped[bool] = mapped_column(Boolean)
+    created_at: Mapped[str] = mapped_column(String(40), index=True)
+
+
+class AcquisitionRequest(Base):
+    """Private setup/feedback intake with bounded retention."""
+
+    __tablename__ = "acquisition_request"
+    id: Mapped[str] = mapped_column(String(26), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON)
+    created_at: Mapped[str] = mapped_column(String(40), index=True)

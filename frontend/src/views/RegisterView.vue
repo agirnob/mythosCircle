@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { track } from '../lib/acquisition'
 import { RouterLink, useRouter } from 'vue-router'
 
 import { ApiError } from '../api/client'
 import { useAuthStore } from '../stores/auth'
 
+onMounted(() => track('signup_started'))
 const auth = useAuthStore()
 const router = useRouter()
 
@@ -18,7 +20,8 @@ async function submit() {
   submitting.value = true
   try {
     await auth.register(email.value, password.value)
-    await router.push('/')
+    track('signup_completed', true)
+    await router.push('/worlds')
   } catch (err) {
     error.value = err instanceof ApiError ? err.message : 'Registration failed.'
   } finally {
@@ -29,7 +32,10 @@ async function submit() {
 
 <template>
   <div class="card auth-card">
-    <h1>Register</h1>
+    <RouterLink to="/">← Mythos Circle</RouterLink>
+    <h1>Create your account</h1>
+    <p>Start with one useful character, or explore the example first.</p>
+    <p><RouterLink to="/demo">Explore the demo without an account →</RouterLink></p>
     <form @submit.prevent="submit">
       <label>
         Email

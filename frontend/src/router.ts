@@ -1,10 +1,32 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
+import { track, trackVisit } from './lib/acquisition'
 import { useAuthStore } from './stores/auth'
 
 const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior(to) {
+    return to.hash ? { el: to.hash, top: 24 } : { top: 0 }
+  },
   routes: [
+    {
+      path: '/',
+      name: 'landing',
+      component: () => import('./views/LandingView.vue'),
+      meta: { publicMarketing: true },
+    },
+    {
+      path: '/demo',
+      name: 'demo',
+      component: () => import('./views/DemoView.vue'),
+      meta: { publicMarketing: true },
+    },
+    {
+      path: '/data-practices',
+      name: 'data-practices',
+      component: () => import('./views/DataPracticesView.vue'),
+      meta: { publicMarketing: true },
+    },
     {
       path: '/admin',
       name: 'admin',
@@ -14,7 +36,7 @@ const router = createRouter({
     { path: '/login', name: 'login', component: () => import('./views/LoginView.vue') },
     { path: '/register', name: 'register', component: () => import('./views/RegisterView.vue') },
     {
-      path: '/',
+      path: '/worlds',
       name: 'campaigns',
       component: () => import('./views/CampaignsView.vue'),
       meta: { requiresAuth: true },
@@ -109,6 +131,7 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
+  if (to.meta.publicMarketing) return true
   const auth = useAuthStore()
   if (!auth.hydrated) {
     try {
@@ -137,3 +160,35 @@ router.beforeEach(async (to) => {
 })
 
 export default router
+
+router.afterEach((to) => {
+  if (to.meta.requiresAuth && to.params.id) {
+    track('campaign_opened', true)
+    trackVisit(true)
+  }
+  document.title =
+    to.name === 'landing'
+      ? 'Mythos Circle — Connected worlds for your next session'
+      : to.name === 'demo'
+        ? 'Explore the Ember Vale — Mythos Circle demo'
+        : to.name === 'data-practices'
+          ? 'Privacy & data practices — Mythos Circle'
+          : 'Your workspace — Mythos Circle'
+  let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+  if (!robots) {
+    robots = document.createElement('meta')
+    robots.name = 'robots'
+    document.head.appendChild(robots)
+  }
+  robots.content = to.meta.publicMarketing ? 'index,follow' : 'noindex,nofollow'
+  const origin = import.meta.env.VITE_PUBLIC_URL
+  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (origin && to.meta.publicMarketing) {
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = new URL(to.path, origin).href
+  } else canonical?.remove()
+})

@@ -103,9 +103,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the exact release
+        env:
+          VITE_PUBLIC_URL: ${{ vars.MYTHOSCIRCLE_PUBLIC_URL }}
         run: |
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -f deploy/docker/Dockerfile.api -t "mythoscircle-api:git-$GITHUB_SHA" .
-          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -f deploy/docker/Dockerfile.web -t "mythoscircle-web:git-$GITHUB_SHA" .
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --build-arg VITE_PUBLIC_URL="$VITE_PUBLIC_URL" -f deploy/docker/Dockerfile.web -t "mythoscircle-web:git-$GITHUB_SHA" .
           docker save "mythoscircle-api:git-$GITHUB_SHA" "mythoscircle-web:git-$GITHUB_SHA" | gzip > release-images.tar.gz
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

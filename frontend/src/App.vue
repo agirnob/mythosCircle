@@ -10,7 +10,7 @@ const auth = useAuthStore()
 
 <template>
   <!-- Stage-1 shell (§7): sidebar workspace around the existing routes. -->
-  <AppShell v-if="auth.isAuthenticated">
+  <AppShell v-if="auth.isAuthenticated && !route.meta.publicMarketing">
     <!-- Keep query navigation in the view; remount for path or account changes. -->
     <RouterView :key="`${auth.account?.id ?? 'anonymous'}:${route.path}`" />
   </AppShell>

@@ -214,3 +214,33 @@ Publish through a feature PR into `develop` with the required **CI gate**, then
 release through the normal `develop` → `main` PR. Production activation uses the
 operator-managed secret and normal release process; never deploy a development
 branch or bypass the checks.
+
+## Public landing, demo and acquisition reporting
+
+The public pages are prerendered during the Node 22 web build. Set the GitHub
+repository variable `MYTHOSCIRCLE_PUBLIC_URL` to the public HTTP(S) origin before
+release; the workflow passes it as the Docker `VITE_PUBLIC_URL` build argument.
+This generates canonical links, sharing metadata and a sitemap without embedding
+a domain in application components. Local compose accepts the same environment
+variable. An empty value deliberately omits domain-specific metadata/sitemap.
+
+Personal setup assistance remains closed by default. Set
+`MYTHOSCIRCLE_SETUP_AVAILABLE=true` in the API/Portainer environment only when
+requests can be handled. Feedback is available independently. Administrators
+read requests and consented funnel reports under Admin → Acquisition & feedback;
+there are no automatic outbound emails. The new tables are additive, included in
+the existing database backup, and pruned on startup/hourly (90 days for events,
+30 for intake). Backup copies have their own retention: review them before
+publishing a broader data-retention policy.
+
+nginx bounds public intake bodies, caches hashed assets, and adds noindex/no-store
+headers to private UI routes. The demo ships a static, read-only fixture and
+makes zero inference calls; all existing private campaign APIs keep their owner
+checks. Keep the single API worker. Review edge rate limiting and real-client-IP
+handling if the proxy aggregates visitors into a single peer quota.
+
+See [acquisition audit](../docs/acquisition/AUDIT.md) and
+[implementation/configuration](../docs/acquisition/IMPLEMENTATION.md) for actual
+capabilities, deferred features, analytics caveats and operator responsibilities.
+Release remains feature PR → develop with `CI gate` → main release PR. No direct
+deployment of this feature branch is required or permitted by this change.

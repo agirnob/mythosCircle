@@ -13,7 +13,8 @@ app.use(createPinia())
 setUnauthorizedHandler(() => {
   const auth = useAuthStore()
   auth.clearSession()
-  void router.push({ name: 'login' })
+  if (router.currentRoute.value.meta.requiresAuth) void router.push({ name: 'login' })
 })
 app.use(router)
-app.mount('#app')
+// Keep prerendered public content visible while the initial route chunk loads.
+void router.isReady().then(() => app.mount('#app'))
