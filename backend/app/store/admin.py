@@ -58,7 +58,12 @@ def list_users(
 ) -> tuple[list[AdminUser], str | None]:
     query = q.strip().lower()
     pattern = "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-    matches = models.Account.email.like(pattern, escape="\\")
+    matches = (
+        models.Account.email.like(pattern, escape="\\")
+        & ~select(models.DemoWorkspace.account_id)
+        .where(models.DemoWorkspace.account_id == models.Account.id)
+        .exists()
+    )
     with session_scope() as session:
         missing = InvalidCursorError("Cursor anchor does not exist or match the search.")
         anchor = anchor_rowid(session, models.Account, cursor, missing_error=missing)

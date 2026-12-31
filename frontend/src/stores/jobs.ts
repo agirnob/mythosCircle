@@ -1,3 +1,5 @@
+import { useAuthStore } from './auth'
+import { trackFirst } from '../lib/acquisition'
 import { defineStore } from 'pinia'
 
 import type { components } from '../api/schema'
@@ -201,6 +203,15 @@ export const useJobsStore = defineStore('jobs', {
           this.byId[job.id] = { ...job, progress: cached.progress }
           return
         }
+      }
+      if (
+        !useAuthStore().isDemo &&
+        cached &&
+        cached.state !== 'succeeded' &&
+        job.state === 'succeeded' &&
+        (job.kind === 'add_character' || job.kind === 'build_in')
+      ) {
+        trackFirst('first_entity_created', true)
       }
       this.byId[job.id] = job
     },

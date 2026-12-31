@@ -28,3 +28,10 @@ data/
 
 # Agent scratch artifacts (review diffs, snapshots — never commit)
 .omp/local/
+
+# Temporary SSR output for public-page prerendering
+frontend/.prerender/
+
+# Public editorial demo fixtures are source, not runtime data.
+!frontend/src/data/
+!frontend/src/data/*.ts

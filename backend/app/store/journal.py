@@ -178,39 +178,52 @@ def _receipt(session: Session, row: Any, request_key: str, payload: dict[str, An
 def create_session(
     campaign_id: str, *, title: str, play_date: str, request_key: str | None = None
 ) -> models.PlaySession:
-    payload = {"kind": "session", "title": title, "play_date": play_date}
     with session_scope() as session:
-        _campaign(session, campaign_id)
-        if request_key is not None:
-            retry = _retry(session, campaign_id, request_key, payload, models.PlaySession)
-            if retry is not None:
-                return retry
-        title, play_date = _text(title, "title", 300), _date(play_date)
-        sequence = (
-            session.scalar(
-                select(func.max(models.PlaySession.sequence)).where(
-                    models.PlaySession.campaign_id == campaign_id
-                )
+        return _create_session(
+            session, campaign_id, title=title, play_date=play_date, request_key=request_key
+        )
+
+
+def _create_session(
+    session: Session,
+    campaign_id: str,
+    *,
+    title: str,
+    play_date: str,
+    request_key: str | None = None,
+) -> models.PlaySession:
+    payload = {"kind": "session", "title": title, "play_date": play_date}
+    _campaign(session, campaign_id)
+    if request_key is not None:
+        retry = _retry(session, campaign_id, request_key, payload, models.PlaySession)
+        if retry is not None:
+            return retry
+    title, play_date = _text(title, "title", 300), _date(play_date)
+    sequence = (
+        session.scalar(
+            select(func.max(models.PlaySession.sequence)).where(
+                models.PlaySession.campaign_id == campaign_id
             )
-            or 0
         )
-        revision = _revision(session, campaign_id)
-        row = models.PlaySession(
-            id=ids.new_id(),
-            campaign_id=campaign_id,
-            title=title,
-            play_date=play_date,
-            sequence=sequence + 1,
-            version=1,
-            created_at=revision.created_at,
-            updated_at=revision.created_at,
-            deleted_at=None,
-        )
-        session.add(row)
-        _event(session, revision, "play_session_created", row, None)
-        if request_key is not None:
-            _receipt(session, row, request_key, payload)
-        return row
+        or 0
+    )
+    revision = _revision(session, campaign_id)
+    row = models.PlaySession(
+        id=ids.new_id(),
+        campaign_id=campaign_id,
+        title=title,
+        play_date=play_date,
+        sequence=sequence + 1,
+        version=1,
+        created_at=revision.created_at,
+        updated_at=revision.created_at,
+        deleted_at=None,
+    )
+    session.add(row)
+    _event(session, revision, "play_session_created", row, None)
+    if request_key is not None:
+        _receipt(session, row, request_key, payload)
+    return row
 
 
 def list_sessions(campaign_id: str, cursor: str | None = None, limit: int = 50):

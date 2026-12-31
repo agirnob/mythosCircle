@@ -4,6 +4,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ApiError, apiFetch } from '../api/client'
 import type { components } from '../api/schema'
+import AdminAcquisition from '../components/AdminAcquisition.vue'
 import AdminLlmSettings from '../components/AdminLlmSettings.vue'
 import PageHeader from '../components/ui/PageHeader.vue'
 import StatusBadge from '../components/ui/StatusBadge.vue'
@@ -345,6 +346,7 @@ function date(value: string) {
     >
       Load more
     </button>
+    <AdminAcquisition v-if="auth.isAdmin && !denied" @access-lost="accessLost" />
     <AdminLlmSettings v-if="auth.isAdmin && !denied" @access-lost="accessLost" />
   </section>
 </template>

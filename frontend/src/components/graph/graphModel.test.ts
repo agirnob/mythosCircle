@@ -17,12 +17,7 @@ import {
   parallelSlots,
   vueFlowCurvature,
 } from './graphModel'
-import {
-  DENSE_CAMPAIGN_ID,
-  DENSE_FOCUS_ID,
-  denseFocusId,
-  denseWorld,
-} from './denseFixture'
+import { DENSE_CAMPAIGN_ID, DENSE_FOCUS_ID, denseFocusId, denseWorld } from './denseFixture'
 
 type WorldExport = components['schemas']['WorldExport']
 
@@ -368,7 +363,9 @@ describe('labels + parallel-edge machinery (preserved rows)', () => {
     expect(GRAPH_NODE_HEIGHT).toBe(66)
     expect(avatarInitial('mira vane')).toBe('M')
     expect(avatarInitial('   ')).toBe('?')
-    expect(kindStyle('character').color).toBe('#1d4ed8')
-    expect(kindStyle('nonsense').color).toBe('#6b7280') // fallback
+    const kindColors = ['character', 'faction', 'place', 'nonsense'].map(
+      (kind) => kindStyle(kind).color,
+    )
+    expect(new Set(kindColors).size).toBe(4)
   })
 })

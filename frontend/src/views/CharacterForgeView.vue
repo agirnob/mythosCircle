@@ -346,7 +346,7 @@ async function submit() {
   gap: 1rem;
 }
 .picker-option {
-  border: 1px solid #2c3038;
+  border: 1px solid var(--mc-border);
   border-radius: 6px;
   padding: 0.75rem;
   display: grid;
@@ -372,8 +372,8 @@ select,
 textarea {
   padding: 0.4rem;
   border-radius: 6px;
-  border: 1px solid #2c3038;
-  background: #14161a;
+  border: 1px solid var(--mc-border);
+  background: var(--mc-input);
   color: inherit;
 }
 .mono {
@@ -381,10 +381,10 @@ textarea {
   font-size: 0.85rem;
 }
 .error {
-  color: #ff8c8c;
+  color: var(--mc-danger);
 }
 .muted {
-  color: #9aa0a6;
+  color: var(--mc-text-muted);
 }
 .muted.small {
   font-size: 0.85rem;
@@ -392,7 +392,7 @@ textarea {
 .link {
   background: none;
   border: none;
-  color: #8ab4ff;
+  color: var(--mc-interactive-bright);
   cursor: pointer;
   padding: 0;
   font: inherit;

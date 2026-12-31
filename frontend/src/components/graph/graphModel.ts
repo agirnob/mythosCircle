@@ -774,9 +774,9 @@ export interface KindStyle {
 }
 
 export const KIND_STYLES: Readonly<Record<string, KindStyle>> = {
-  character: { color: '#1d4ed8', background: '#e8eefc' },
-  faction: { color: '#7c3aed', background: '#f1e9fd' },
-  place: { color: '#047857', background: '#e3f5ee' },
+  character: { color: '#6c4c24', background: '#ede0c4' },
+  faction: { color: '#415364', background: '#dce5eb' },
+  place: { color: '#275f54', background: '#dbeae3' },
 }
 
 export const KIND_FALLBACK_STYLE: KindStyle = { color: '#6b7280', background: '#eef0f3' }
