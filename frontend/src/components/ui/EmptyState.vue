@@ -20,7 +20,7 @@ defineProps<{ title: string; body?: string }>()
   padding: 2.5rem 1.5rem;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 0%, rgba(139, 108, 255, 0.12), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgb(var(--mc-accent-rgb) / 0.12), transparent 55%),
     var(--mc-surface);
 }
 .mc-empty-title {

@@ -132,6 +132,15 @@ def run_next_job(
     if job is None:
         return None
     try:
+        from app.pipeline.demo import is_demo_job, run_sample_ask
+
+        if is_demo_job(job):
+            if job.kind == "generate":
+                run_sample_ask(job)
+                return job.id
+            if job.kind != "add_character":
+                fail_job(job.id, "This action is unavailable in the demo workspace.")
+                return job.id
         settings = settings or (
             resolve_job_settings()
             if job.kind in {"text", "build_in", "generate", "regenerate", "video_prompt"}

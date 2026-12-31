@@ -9,6 +9,7 @@ account, and missing/invalid/expired/revoked session all produce the
 same envelope — no user enumeration (AR29).
 """
 
+import re
 from typing import Annotated
 
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response
@@ -16,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.core.ratelimit import AttemptLimiter
 from app.core.settings import cookie_secure_override, session_ttl_days
-from app.store import models
+from app.store import demo, models
 from app.store.auth import (
     EmailTakenError,
     InactiveAccountError,
@@ -68,13 +69,16 @@ class AccountResponse(BaseModel):
     id: str
     email: str
     is_admin: bool
+    demo_campaign_id: str | None = None
 
 
 def _account_response(account: models.Account, request: Request) -> AccountResponse:
+    workspace = demo.for_account(account.id) if account.email.endswith(demo.DEMO_DOMAIN) else None
     return AccountResponse(
         id=account.id,
         email=account.email,
-        is_admin=account.id in request.app.state.admin_account_ids,
+        is_admin=workspace is None and account.id in request.app.state.admin_account_ids,
+        demo_campaign_id=workspace.campaign_id if workspace else None,
     )
 
 
@@ -105,7 +109,9 @@ def _session_max_age() -> int | None:
     return ttl_days * 24 * 60 * 60
 
 
-def _set_session_cookie(response: Response, token: str, *, secure: bool) -> None:
+def _set_session_cookie(
+    response: Response, token: str, *, secure: bool, max_age: int | None = None
+) -> None:
     """Attach the httpOnly, SameSite=Lax session cookie (AR14).
 
     ``secure`` starts as the scheme-derived flag: over TLS (Caddy front,
@@ -124,7 +130,7 @@ def _set_session_cookie(response: Response, token: str, *, secure: bool) -> None
     response.set_cookie(
         key=COOKIE_NAME,
         value=token,
-        max_age=_session_max_age(),
+        max_age=_session_max_age() if max_age is None else max_age,
         httponly=True,
         secure=secure,
         samesite="lax",
@@ -133,6 +139,7 @@ def _set_session_cookie(response: Response, token: str, *, secure: bool) -> None
 
 
 def get_current_account(
+    request: Request,
     session_token: Annotated[str | None, Cookie(alias=COOKIE_NAME)] = None,
 ) -> models.Account:
     """FastAPI dependency: resolve the session cookie to an account.
@@ -144,10 +151,26 @@ def get_current_account(
     account = get_session_account(session_token)
     if account is None:
         raise _SESSION_REQUIRED
+    if account.email.endswith(demo.DEMO_DOMAIN):
+        workspace = demo.for_account(account.id)
+        if workspace is None:
+            raise _SESSION_REQUIRED
+        path = request.url.path
+        if path.startswith("/api/admin/"):
+            raise HTTPException(403, "Administrator access required.")
+        if request.method not in {"GET", "HEAD"}:
+            campaign = f"/api/campaigns/{workspace.campaign_id}"
+            candidate_action = re.fullmatch(
+                rf"{campaign}/candidates/[0-9A-Z]{{26}}/(?:accept|reject)", path
+            )
+            if request.method != "POST" or (
+                path not in {"/api/jobs", "/api/characters"} and candidate_action is None
+            ):
+                raise HTTPException(403, "This action is unavailable in the demo workspace.")
     return account
 
 
-@router.post("/api/auth/register", status_code=201)
+@router.post("/api/auth/register", status_code=201, response_model_exclude_none=True)
 def register(payload: RegisterRequest, response: Response, request: Request) -> AccountResponse:
     """Create an account; the password is argon2id-hashed, never stored."""
     if not _register_limiter.allowed(_client_ip(request)):
@@ -166,7 +189,7 @@ def register(payload: RegisterRequest, response: Response, request: Request) -> 
     return _account_response(account, request)
 
 
-@router.post("/api/auth/login")
+@router.post("/api/auth/login", response_model_exclude_none=True)
 def login(payload: LoginRequest, response: Response, request: Request) -> AccountResponse:
     """Verify credentials, set the session cookie, return the account.
 
@@ -206,7 +229,7 @@ def logout(
     response.delete_cookie(key=COOKIE_NAME, path=COOKIE_PATH)
 
 
-@router.get("/api/auth/me")
+@router.get("/api/auth/me", response_model_exclude_none=True)
 def me(
     request: Request, current: Annotated[models.Account, Depends(get_current_account)]
 ) -> AccountResponse:

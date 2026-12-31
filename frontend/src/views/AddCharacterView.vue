@@ -255,6 +255,7 @@ const recentJobs = computed(() => jobs
   .forCampaign(campaignId)
   .filter((job) => job.kind === 'add_character')
   .slice(0, 5))
+const demoAuth = useAuthStore()
 </script>
 
 <template>
@@ -306,7 +307,7 @@ const recentJobs = computed(() => jobs
         </button>
       </div>
 
-      <p class="actions">
+      <p v-if="!demoAuth.isDemo" class="actions">
         <button type="button" class="link" :disabled="submitting" @click="addSheet">
           Add another character to this batch
         </button>
@@ -317,12 +318,12 @@ const recentJobs = computed(() => jobs
           <li v-for="violation in payloadViolations" :key="violation">{{ violation }}</li>
         </ul>
         <p v-if="submitError" class="error">{{ submitError }}</p>
-        <p v-if="serverViolations.length" class="error">
+        <div v-if="serverViolations.length" class="error">
           The API rejected the submission:
           <ul v-if="serverViolations" class="violations">
             <li v-for="violation in serverViolations" :key="violation">{{ violation }}</li>
           </ul>
-        </p>
+        </div>
         <p v-if="startedJobId" class="success">
           Job started ({{ startedJobId }}) — the worker validates the batch inside its
           transaction and commits fresh characters. Watch the
@@ -374,7 +375,7 @@ const recentJobs = computed(() => jobs
 
 <style scoped>
 .card {
-  border: 1px solid #2c3038;
+  border: 1px solid var(--mc-border);
   border-radius: 6px;
   padding: 0.75rem;
   margin: 0.75rem 0;
@@ -391,23 +392,23 @@ select,
 textarea {
   padding: 0.4rem;
   border-radius: 6px;
-  border: 1px solid #2c3038;
-  background: #14161a;
+  border: 1px solid var(--mc-border);
+  background: var(--mc-input);
   color: inherit;
 }
 .violations {
   margin: 0.35rem 0;
-  color: #ff8c8c;
+  color: var(--mc-danger);
   font-size: 0.85rem;
 }
 .error {
-  color: #ff8c8c;
+  color: var(--mc-danger);
 }
 .success {
   color: #8fdd8f;
 }
 .muted {
-  color: #9aa0a6;
+  color: var(--mc-text-muted);
 }
 .muted.small {
   font-size: 0.85rem;
@@ -428,17 +429,17 @@ textarea {
   margin: 0;
 }
 .job dt {
-  color: #9aa0a6;
+  color: var(--mc-text-muted);
 }
 .job-row + .job-row {
-  border-top: 1px solid #2c3038;
+  border-top: 1px solid var(--mc-border);
   margin-top: 0.75rem;
   padding-top: 0.75rem;
 }
 .link {
   background: none;
   border: none;
-  color: #8ab4ff;
+  color: var(--mc-interactive-bright);
   cursor: pointer;
   padding: 0;
   font: inherit;

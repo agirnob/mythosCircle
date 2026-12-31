@@ -12,6 +12,7 @@
  * regeneration, portraits) stays in the existing surfaces, linked from
  * here.
  */
+import { useAuthStore } from '../stores/auth'
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { sessionGeneration, SessionChangedError } from '../api/session'
 import { requestKey } from '../api/journal'
@@ -127,7 +128,7 @@ const focusOneHop = computed<OneHop | null>(() =>
 const graphNodes = computed<GraphRenderNode[]>(() =>
   (baseGraph.value?.nodes ?? []).map((node) => ({
     ...node,
-    portraitUrl: node.hasPortrait ? world.portraitSrc(campaignId, node.id) : null,
+    portraitUrl: world.portraitSrc(campaignId, node.id),
     initial: avatarInitial(node.name),
   })),
 )
@@ -498,6 +499,7 @@ async function createEdge(edge: {
     edgeBusy.value = false
   }
 }
+const demoAuth = useAuthStore()
 </script>
 
 <template>
@@ -525,7 +527,7 @@ async function createEdge(edge: {
         <img
           v-if="world.portraitSrc(campaignId, entity.id)"
           :src="world.portraitSrc(campaignId, entity.id)!"
-          :alt="`Portrait of ${entity.name}`"
+          :alt="entity.name"
           class="mc-entity-hero-portrait"
         />
         <div v-else class="mc-entity-hero-portrait mc-entity-hero-fallback" aria-hidden="true">
@@ -537,7 +539,7 @@ async function createEdge(edge: {
           <p v-if="titleMeta" class="mc-entity-hero-meta">{{ titleMeta }}</p>
           <p v-if="worldBlock.alignment" class="mc-muted">{{ worldBlock.alignment }}</p>
           <p v-if="worldBlock.location" class="mc-muted">{{ worldBlock.location }}</p>
-          <p class="mc-entity-hero-actions">
+          <p v-if="!demoAuth.isDemo" class="mc-entity-hero-actions">
             <button v-if="!editMode" type="button" class="mc-btn" @click="startEdit">Edit</button>
             <button
               v-if="!regenOpen"
@@ -616,7 +618,7 @@ async function createEdge(edge: {
         </div>
       </header>
 
-      <EntityMediaActions :campaign-id="campaignId" :entity="entity" />
+      <EntityMediaActions v-if="!demoAuth.isDemo" :campaign-id="campaignId" :entity="entity" />
 
       <template v-if="editMode">
         <SectionHeader title="Edit" meta="one revision per save" />
@@ -1030,7 +1032,7 @@ async function createEdge(edge: {
   border: 1px solid var(--mc-border);
   border-radius: var(--mc-radius);
   background:
-    radial-gradient(circle at 20% 15%, rgba(139, 108, 255, 0.11), transparent 17rem),
+    radial-gradient(circle at 20% 15%, rgb(var(--mc-accent-rgb) / 0.11), transparent 17rem),
     linear-gradient(135deg, rgba(19, 30, 46, 0.92), rgba(10, 18, 30, 0.72));
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.16);
 }
@@ -1083,8 +1085,8 @@ async function createEdge(edge: {
   color: var(--mc-interactive-bright);
   font-family: var(--mc-display-font);
   background:
-    radial-gradient(circle at 50% 50%, rgba(139, 108, 255, 0.28), transparent 34%),
-    linear-gradient(145deg, #17253a, #0b1320);
+    radial-gradient(circle at 50% 50%, rgb(var(--mc-accent-rgb) / 0.28), transparent 34%),
+    linear-gradient(145deg, var(--mc-surface-raised), var(--mc-app-bg-raised));
 }
 .mc-entity-hero-name {
   margin: 0.5rem 0 0;

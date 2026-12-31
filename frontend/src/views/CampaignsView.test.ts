@@ -5,8 +5,9 @@ import { createPinia, setActivePinia } from 'pinia'
 
 import type { components } from '../api/schema'
 
-const { apiFetchMock, route } = vi.hoisted(() => ({
+const { apiFetchMock, route, routerPush } = vi.hoisted(() => ({
   apiFetchMock: vi.fn(),
+  routerPush: vi.fn(),
   route: { query: {} as Record<string, string> },
 }))
 
@@ -27,6 +28,7 @@ vi.mock('../api/client', () => ({
 vi.mock('vue-router', () => ({
   RouterLink: { template: '<a><slot /></a>' },
   useRoute: () => route,
+  useRouter: () => ({ push: routerPush }),
 }))
 
 import { ApiError } from '../api/client'
@@ -108,6 +110,7 @@ describe('CampaignsView theme picker', () => {
 
     const store = useCampaignsStore()
     expect(store.campaigns[0]?.theme).toBe('Grimdark')
+    expect(routerPush).toHaveBeenCalledWith({ name: 'overview', params: { id: '01M1' } })
     const post = apiFetchMock.mock.calls.find(([, init]) => init?.method === 'POST')
     expect(JSON.parse(String(post?.[1]?.body)).theme).toBe('Grimdark')
   })

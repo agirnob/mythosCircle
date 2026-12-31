@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { track } from '../lib/acquisition'
 import { RouterLink, useRouter } from 'vue-router'
 
 import { ApiError } from '../api/client'
 import { useAuthStore } from '../stores/auth'
 
+onMounted(() => track('signup_started'))
 const auth = useAuthStore()
 const router = useRouter()
 
@@ -18,7 +20,8 @@ async function submit() {
   submitting.value = true
   try {
     await auth.register(email.value, password.value)
-    await router.push('/')
+    track('signup_completed', true)
+    await router.push('/worlds')
   } catch (err) {
     error.value = err instanceof ApiError ? err.message : 'Registration failed.'
   } finally {
@@ -29,7 +32,10 @@ async function submit() {
 
 <template>
   <div class="card auth-card">
-    <h1>Register</h1>
+    <RouterLink to="/">← Mythos Circle</RouterLink>
+    <h1>Create your account</h1>
+    <p>Start with one useful character, or explore the example first.</p>
+    <p><RouterLink to="/demo">Explore the demo without an account →</RouterLink></p>
     <form @submit.prevent="submit">
       <label>
         Email
@@ -46,7 +52,7 @@ async function submit() {
         />
       </label>
       <p v-if="error" class="error">{{ error }}</p>
-      <button type="submit" :disabled="submitting">Create account</button>
+      <button class="mc-btn" type="submit" :disabled="submitting">Create account</button>
     </form>
     <p class="muted">Have an account? <RouterLink :to="{ name: 'login' }">Log in</RouterLink></p>
   </div>
@@ -68,8 +74,8 @@ label {
 input {
   padding: 0.5rem;
   border-radius: 6px;
-  border: 1px solid #2c3038;
-  background: #14161a;
+  border: 1px solid var(--mc-border);
+  background: var(--mc-input);
   color: inherit;
 }
 </style>
